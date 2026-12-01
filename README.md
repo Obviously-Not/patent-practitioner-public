@@ -33,7 +33,7 @@ Without a paid licence the binary makes no such call at all.
 
 | Piece | Role |
 |---|---|
-| `go/main.go` | CLI: `draft`, `export`, `critique`, `bestpractice`, `judge`, `panel`, `compare`, `bench`, `figure`, `serve`, `models`, `version`, `license`, `activate`, `upgrade` |
+| `go/main.go` | CLI: `draft`, `export`, `critique`, `bestpractice`, `judge`, `panel`, `compare`, `bench`, `figure`, `serve`, `models`, `version`, `update`, `telemetry`, `license`, `activate` |
 | `go/internal/server/` | HTTP server for the local web UI (runs on localhost:9473) |
 | `go/web/` | Alpine.js SPA served by the binary (no build step). The page is written in parts under `go/web/page/`, joined in the order `go/web/parts.txt` lists. HTML, CSS, fonts and Alpine itself are embedded via go:embed and served from the binary, so the web UI makes no request to any other site |
 | `go/internal/pipeline/draft.go` | Spec analysis, target extraction, drafting, and the verify->revise loop |
@@ -53,8 +53,10 @@ the spec is sent to a third party). You can set up several and choose per run wi
 `--provider` and `--model`.
 
 Each provider's key is read from the environment first, and otherwise from
-`~/.continuation-drafter/config.json`, a file the binary creates mode 0600 (owner read/write
-only). Keys are never read from a command-line flag, never written to a log, and never stored
+`~/.patent-practitioner/config.json`, a file the binary creates mode 0600 (owner read/write
+only). A build before the command was named `patent-practitioner` kept its settings and matters in
+`~/.continuation-drafter`; the first start of this build copies that folder across and leaves the
+old one as it was, for you to remove when you are satisfied. Keys are never read from a command-line flag, never written to a log, and never stored
 in this repository. The web UI can save a key into that file for you; the CLI does not, so if
 you use the CLI only, export the key in your shell. The binary does not read a `.env` file.
 
@@ -90,7 +92,7 @@ you use the CLI only, export the key in your shell. The binary does not read a `
    before choosing a model for real work** (which models fit real specs, which
    draft well, which fail outright). There is no single best local model, it is a
    tradeoff between window size and drafting quality.
-4. **Verify:** `ollama list` shows the model you pulled; `./continuation-drafter
+4. **Verify:** `ollama list` shows the model you pulled; `./patent-practitioner
    models` shows the configuration the tool resolved.
 
 ### Option A2: a different local server (Ollama is not the only one)
@@ -103,12 +105,12 @@ at and refuses a prompt longer than it rather than cutting it.
 
 ```bash
 export CD_LOCAL_OPENAI_BASE_URL=http://127.0.0.1:1234/v1   # your server's address
-./continuation-drafter draft --provider local-openai --model <name> \
+./patent-practitioner draft --provider local-openai --model <name> \
   --spec spec.txt --parent parent.txt
 ```
 
 No API key: a server you run does not issue you one. On Apple silicon several of these run
-requests at the same time where Ollama's MLX engine takes them one at a time, which matters
+requests at the same time where Ollama's MLX engine (0.40.15) took them one at a time, which matters
 for the panel and for `compare`. Run `bench` to see which yours does.
 
 **The window your server holds the model at is known before your specification is sent.** An
@@ -226,7 +228,7 @@ from your current directory).
 gh release download --repo Obviously-Not/patent-practitioner-public \
   --pattern 'continuation-drafter-darwin-arm64'
 chmod +x continuation-drafter-darwin-arm64
-mv continuation-drafter-darwin-arm64 continuation-drafter
+mv continuation-drafter-darwin-arm64 patent-practitioner
 ```
 
 The macOS binaries are signed with a Developer ID certificate and notarized by Apple as
@@ -258,8 +260,8 @@ published lessons use is built into the binary, so this runs from any directory 
 never counts against any allowance:
 
 ```bash
-./continuation-drafter models      # what this machine can run, and which model fits
-DRAFT_MODEL=<model> ./continuation-drafter draft --demo
+./patent-practitioner models      # what this machine can run, and which model fits
+DRAFT_MODEL=<model> ./patent-practitioner draft --demo
 ```
 
 **Draft** (the main command). A spec plus the parent claims in, drafted
@@ -267,12 +269,12 @@ continuation claims out on stdout; live progress prints to stderr:
 
 ```bash
 # Local model (your specification stays on your machine)
-DRAFT_MODEL=qwen3:32b ./continuation-drafter draft \
+DRAFT_MODEL=qwen3:32b ./patent-practitioner draft \
   --spec ../fixtures/micro/micro_spec.txt \
   --parent ../fixtures/micro/micro_parent_claims.txt
 
 # Cloud model (spec leaves your machine; published material only)
-ANTHROPIC_API_KEY=... ./continuation-drafter draft --provider anthropic \
+ANTHROPIC_API_KEY=... ./patent-practitioner draft --provider anthropic \
   --spec spec.txt --parent parent.txt \
   --model claude-opus-4-8 --revise-loops 2
 ```
@@ -281,7 +283,7 @@ ANTHROPIC_API_KEY=... ./continuation-drafter draft --provider anthropic \
 fixes), independent of the drafting loop:
 
 ```bash
-./continuation-drafter critique --spec spec.txt --parent parent.txt \
+./patent-practitioner critique --spec spec.txt --parent parent.txt \
   --draft claims.txt --model anthropic/claude-sonnet-5 --json
 ```
 
@@ -290,16 +292,20 @@ fixes), independent of the drafting loop:
 claims file or straight off a `draft --json` run:
 
 ```bash
-./continuation-drafter export --draft claims.txt --out claims.docx
+./patent-practitioner export --draft claims.txt --out claims.docx
 
-DRAFT_MODEL=qwen3:32b ./continuation-drafter draft \
+DRAFT_MODEL=qwen3:32b ./patent-practitioner draft \
   --spec spec.txt --parent parent.txt --json \
-  | ./continuation-drafter export --from-json - --out claims.docx
+  | ./patent-practitioner export --from-json - --out claims.docx
 ```
 
-LaTeX and plain text are also supported, LaTeX for drafters who keep matter documents
-that way. The format follows the `--out` extension, so `--out claims.tex` writes LaTeX
-and `--out claims.txt` plain text; state `--format` explicitly to override it.
+PDF, LaTeX and plain text are also supported, LaTeX for drafters who keep matter documents
+that way. The format follows the `--out` extension, so `--out claims.pdf` writes a PDF,
+`--out claims.tex` LaTeX and `--out claims.txt` plain text; state `--format` explicitly to
+override it. The PDF uses a built-in font that prints Latin letters and common punctuation,
+curly quotes and dashes included; a claim holding a Greek letter, a mathematical sign or an
+arrow is named with its position instead of being printed differently, and Word and plain
+text keep every character.
 
 Claim numbering is preserved exactly as drafted, never renumbered, because a
 continuation's claims are commonly numbered on from the parent. The document is
@@ -311,7 +317,7 @@ saw the terminal that made it.
 **Compare two drafts**, and find out how confident the answer is:
 
 ```bash
-./continuation-drafter compare --spec spec.txt --parent parent.txt \
+./patent-practitioner compare --spec spec.txt --parent parent.txt \
   --a draft-a.txt --b draft-b.txt --rounds 8
 ```
 
@@ -326,24 +332,24 @@ on it.
 **Check whether your model server runs requests at the same time:**
 
 ```bash
-./continuation-drafter bench
+./patent-practitioner bench
 ```
 
 A multi-model panel is several requests. On a server that runs them together it finishes in a
 fraction of the time; on one that queues them it does not. Which yours does depends on the
 server and the model format rather than on this tool, so `bench` measures it and tells you
 whether to say in Settings (under Model servers and advanced) how many requests your server runs at once. A remote provider runs
-three at once already.
+ten at once already, and a run's usage line counts any request a provider refused as rate-limited.
 
 **Patent figures** for a utility application, on files (`FIGURE_MODEL` names the model, else the
 drafting model):
 
 ```bash
-./continuation-drafter figure brief --spec app.txt --out briefs     # confirm each brief, then
-./continuation-drafter figure draw --brief briefs/fig-1.json --spec app.txt --out fig1
-./continuation-drafter figure redraw --brief briefs/fig-2.json --image sketch.png --spec app.txt --out fig2
-./continuation-drafter figure check --dir fig1 --dir fig2
-./continuation-drafter figure export --dir fig1 --dir fig2 --out sheets.pdf
+./patent-practitioner figure brief --spec app.txt --out briefs     # confirm each brief, then
+./patent-practitioner figure draw --brief briefs/fig-1.json --spec app.txt --out fig1
+./patent-practitioner figure redraw --brief briefs/fig-2.json --image sketch.png --spec app.txt --out fig2
+./patent-practitioner figure check --dir fig1 --dir fig2
+./patent-practitioner figure export --dir fig1 --dir fig2 --out sheets.pdf
 ```
 
 With `--spec`, a figure is drawn from what the specification says about it: the model first writes a
@@ -390,8 +396,8 @@ prints the resolved model configuration; `version` prints build info. Run
 The binary includes a local web UI. Start it with `serve`:
 
 ```bash
-./continuation-drafter serve           # opens http://localhost:9473 in your browser
-./continuation-drafter serve --port 8080 --no-browser
+./patent-practitioner serve           # opens http://localhost:9473 in your browser
+./patent-practitioner serve --port 8080 --no-browser
 ```
 
 The page answers only a browser the program has signed in. The program signs in the browser it
@@ -399,7 +405,7 @@ opens with a ticket that works once and for two minutes, handed over through a f
 folder that only your account can read, and a bookmark and a page left open stay signed in. It also
 prints an address that signs a browser in, once and within two minutes, for when no browser opens
 signed in, and with `--no-browser`. A browser that is not signed in is told to open the program
-again, from its icon or by running `continuation-drafter` with nothing after it, which signs it in
+again, from its icon or by running `patent-practitioner` with nothing after it, which signs it in
 to the copy already running. When the program finds a copy already running, it first has that copy
 prove it holds the session kept in your account's folder, without sending the session to it; a
 program on that port that cannot prove it is sent nothing, and the program opens on another port.
@@ -421,7 +427,10 @@ above the steps says what the matter is: the application, the latest action and 
 computed deadline and whether its mailing date is confirmed, and the claims in use. Under Papers you
 add each paper as you have it, as a PDF, a Word file or text, one at a time or several at once: the
 Office action, the current claims, the specification, the previous response, earlier papers or the
-complete Patent Center file history, and any cited reference. Each paper's kind and date are read
+complete Patent Center file history, and any cited reference. A published application's file history can
+also be fetched from the USPTO Open Data Portal under Papers, with your own Portal key saved in Settings;
+the request carries the key and the application number and nothing else, and offline mode refuses it.
+Each paper's kind and date are read
 from its own words, for you to confirm, and Papers says which claims the reply reads and what is
 still missing. At a first action the application alone will do: given as the specification, its claims
 under its claims heading are the claims in use, and once the action is read Papers names any claim the
@@ -468,19 +477,40 @@ a section 103 rejection address the combination the examiner proposes, and on a 
 rejection the single-reference standard. Adding a drafted amendment writes its words into the claim
 it names in your proposed claims (filled with the claims in use if you have not typed any), and
 choosing to cancel claims marks them canceled; either can be taken out again, and the claims keep a
-history of each change. A drafted amendment that brings in a dependent claim's words names that
+history of each change. When you have edited that claim by hand, adding the amendment asks first: replace your
+wording with the program's text and the amendment, make the change in your wording where its words still fit, or
+keep your wording. A drafted amendment that brings in a dependent claim's words names that
 claim; one proposing words a claim already recites says so, and adding one to a claim your proposed
 claims do not hold tells you its words were not written. A restriction requirement is always listed
-as an item to answer. The reply holds your reply to that action and the checks over
-it, led by their counts, and reads as a document with its section headings and what changed since
-your last export. Reply in Word is laid out as a filed response: a running header, a title naming
+as an item to answer.
+
+A rejection over a reference can be compared **side by side, with the pages**: the claim's limitations, the
+action's own page at the examiner's discussion of the one selected, the reference's page at each passage cited for
+it, and a search of the reference's words. Where another limitation's discussion stands on the action's page shown,
+it is a button that selects that limitation. Any passage the examiner cited, a passage your search finds, or a
+paragraph of the specification by its number, for the ground as a whole, can be saved for drafting: the drafter is
+shown each as your pick, labelled by where it came from, and the item lists what is saved. Where the number the action
+prints fetches another inventor's publication, the note saying so takes your record that you read both. Each item also
+takes your own notes, never exported or sent to a model, and your mark that you reviewed it, which only you set or
+clear and which says when the item's draft has changed since. The open item and its side-by-side view are kept in the
+address, so a reload returns to them.
+
+The reply opens with the action ground by ground: each rejection with its claims and references, and a model's
+description of what it rests on, each sentence checked against the action by a model of another maker, or else the
+examiner's own sentence; it describes the action and never says whether a ground is right. The reply holds your reply
+to that action and the checks over it, led by their counts, and reads as a document with its section headings and
+what changed since your last export. Reply in Word is laid out as a filed response: a running header, a title naming
 the rule the reply is filed under (37 CFR 1.111, 1.116, or 1.114 with a request for continued
 examination, as you choose after a final action), a caption filled from the file history with a bracketed place
 for anything it lacks (the title is read from the papers that state it, or typed in *Matter facts*),
 the amendments to the specification, title and abstract you adopted, marked up against the text they
 replace, with the abstract on its own sheet, the claim listing marked up from your proposed claims with only what changed marked (a period that
 becomes a semicolon is shown in double brackets, and the word before it stays plain), the remarks, a
-conclusion and an unsigned signature block. Two sample layouts are built in, and each can be
+conclusion and an unsigned signature block. Its introductory comments name the page each section begins on as a page
+field, which LibreOffice fills when the file opens and Word when its fields are updated, as printing does; until then
+it reads "[page]". Before the file, the program lists what the matter keeps about each item: its approach, what waits
+for you, your review mark, saved passages, open notes, whether the reply mentions it, and any citation note; it lists
+and never blocks the download. Two sample layouts are built in, and each can be
 downloaded as Word to adapt; a reply of yours uploaded as a template gives its own layout instead.
 Notes on the reply, on a section or the whole of it, are resolved rather than
 deleted, counted beside the export and in Next steps, and never written into the exported reply.
@@ -496,7 +526,8 @@ parent's file history attached, each is then related to the parent's prosecution
 limitations of the claims as allowed it builds on, whether each was in the claims as filed or added in
 a round of prosecution, and the examiner's reasons for allowance, every claim, round and quotation
 checked against the record. Draft first claims toward one (an
-independent claim and two dependents), edit them or revise them with an instruction of your own,
+independent claim and two dependents), edit them or revise them with an instruction of your own
+(a revision is taken whole, or one changed claim at a time with Undo, unless it changes the number of claims),
 then expand them into a full set of the size and claim types you choose, keeping your reviewed
 claims first. Draft straight through finds the embodiments and drafts toward them in one run. Each
 embodiment names the paragraph its passage was found at, and those found at one paragraph are listed
@@ -577,7 +608,7 @@ matter, model output or an error message: only counts and values from a fixed li
 sent until the notice the web interface shows on first launch has been dismissed. Offline mode
 and `CD_NO_LICENSE_RENEWAL=1` hold the reports on this machine and send them once they are off;
 `DO_NOT_TRACK=1` stops reporting and deletes what is stored, and so does a licence or an IT
-department's `ForceOfflineMode` policy. `continuation-drafter telemetry show` prints what is
+department's `ForceOfflineMode` policy. `patent-practitioner telemetry show` prints what is
 waiting to be sent. An air-gapped firm should set `ForceOfflineMode` by policy, or run with
 `DO_NOT_TRACK=1` and `CD_NO_LICENSE_RENEWAL=1`, with a long-dated token issued out of band.
 
@@ -587,9 +618,9 @@ Nothing checks for updates on its own unless you ask it to. When you want to kno
 **Check for updates** in Settings, or run:
 
 ```
-continuation-drafter update --check
-continuation-drafter update           # asks before installing
-continuation-drafter update --yes     # installs without asking
+patent-practitioner update --check
+patent-practitioner update           # asks before installing
+patent-practitioner update --yes     # installs without asking
 ```
 
 The check is one request to github.com that carries nothing about you or your matters; GitHub
@@ -617,7 +648,7 @@ them. The keys and where to set them are on [patentcontinuation.com/security](ht
 ## License keys
 
 Keys are Ed25519-signed, offline-verified, and stored locally in
-`~/.continuation-drafter/config.json`. Verification stays offline: the signature is checked
+`~/.patent-practitioner/config.json`. Verification stays offline: the signature is checked
 against a public key compiled into the binary, with no network involved. What is networked is
 ACQUISITION, not verification, and only for a subscription: the binary fetches a replacement
 token when the current one nears expiry, so you run `activate` once rather than every month. Multiple keys can be activated; each key's tier is
@@ -625,15 +656,14 @@ verified and reported. **As of 2026-07-21 the tier is reported but does not yet 
 feature: the free/paid paywall is deferred, so all features are available today.**
 
 ```bash
-./continuation-drafter license             # show license status and capabilities
-./continuation-drafter activate --key <your-key>   # activate a key
-./continuation-drafter upgrade             # report what this build can be upgraded to
+./patent-practitioner license             # show license status and capabilities
+./patent-practitioner activate --key <your-key>   # activate a key
 ```
 
 **Note:** release builds embed the licence verification public key (since v0.1.1);
 dev builds do not, and skip verification. **In neither case is any feature gated:**
-nothing is currently sold, `upgrade` says so rather than opening a payment page, and a
-key verifies and reports a tier without changing what the tool will do.
+nothing is currently sold, and a key verifies and reports a tier without changing what the
+tool will do.
 
 ### The knobs that matter
 
@@ -653,7 +683,7 @@ key verifies and reports a tier without changing what the tool will do.
   the critic finds nothing, or when a pass stops reducing what it finds, so fewer passes than
   you allowed is the normal outcome. With `--json`, `revise_loops` reports how many revisions
   were actually adopted, alongside `revise_loops_run`, `revise_loops_discarded` and
-  `revise_loops_configured`; a pass whose answer could not be parsed keeps the previous claims
+  `revise_loops_configured`; a pass whose answer could not be read as claims keeps the previous claims
 - **The critic runs on its own model.** By default it is the draft model; set
   `CRITIC_MODEL` (or `critique --model`) to make the revise loop cross-family.
   Gotcha worth stating: if you draft on a large-window remote model but leave the
@@ -667,7 +697,7 @@ key verifies and reports a tier without changing what the tool will do.
   `CD_RUN_TIMEOUT_SECONDS` override the second. The error says which one stopped
   a run: "after 2 attempts, each timing out" is a call, and a bare "context
   deadline exceeded" is the run.
-- Keys come from the environment first, then from `~/.continuation-drafter/config.json`
+- Keys come from the environment first, then from `~/.patent-practitioner/config.json`
   (mode 0600), never from a flag and never from a log. Each cloud provider has its
   own key, `OPENROUTER_API_KEY`, `OPENAI_API_KEY` and `ANTHROPIC_API_KEY`, and you
   need only the ones you actually use. The environment always wins, so exporting a
@@ -679,9 +709,11 @@ key verifies and reports a tier without changing what the tool will do.
 - **Every run reports how much of your specification it read**, as a percentage and the
   largest stretch nothing cited. The tool could always tell you a proposed direction was
   fabricated; this is what tells you it never looked at part of the document.
-- **How many model calls run at once** (a panel's rounds, a reply's items): one at a time on
-  a model server you run, unless Settings (under Model servers and advanced) says it runs more; three at once at a remote
-  provider. A panel on your own server runs model by model, so each model loads once.
+- **How many model calls run at once** (a panel's rounds and its adversarial pass, a reply's items,
+  `compare`, `figure brief`, a question's record re-reads): one at a time on a model server you run,
+  unless Settings (under Model servers and advanced) says it runs more or the server declares its slots;
+  ten at once at a remote provider, where a refused (rate-limited) request is waited on and asked again,
+  and counted in the run's usage. A panel on your own server runs model by model, so each model loads once.
   `CD_CONCURRENCY` overrides both. Run `bench` before raising the local number: on a server
   that queues requests, more at once buys no speed and raises peak memory.
 - `CD_WINDOW_LARGE_SPECS=1` reads a specification too large for your model in overlapping

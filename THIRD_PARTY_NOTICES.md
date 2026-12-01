@@ -1,11 +1,11 @@
 # Third-party notices
 
-Patent Practitioner Tools (`continuation-drafter`) is built with the software listed here, each under the licence reproduced below. The list is derived from the packages the release builds import, for darwin/amd64, darwin/arm64, linux/amd64, linux/arm64, windows/amd64, so it names every third-party module whose code a release binary can carry.
+Patent Practitioner Tools (`patent-practitioner`) is built with the software listed here, each under the licence reproduced below. The list is derived from the packages the release builds import, for darwin/amd64, darwin/arm64, linux/amd64, linux/arm64, windows/amd64, so it names every third-party module whose code a release binary can carry.
 
 | Software | Version | Licence | In |
 |---|---|---|---|
 | github.com/inconshreveable/mousetrap | v1.1.0 | Apache-2.0 | windows/amd64 |
-| github.com/sashabaranov/go-openai | v1.43.0 | Apache-2.0 | every release build |
+| github.com/sashabaranov/go-openai | v1.44.0 | Apache-2.0 | every release build |
 | github.com/spf13/cobra | v1.10.2 | Apache-2.0 | every release build |
 | github.com/spf13/pflag | v1.0.10 | BSD-3-Clause | every release build |
 | golang.org/x/image | v0.48.0 | BSD-3-Clause, with a patent grant | every release build |
@@ -222,7 +222,7 @@ LICENSE:
    limitations under the License.
 ```
 
-## github.com/sashabaranov/go-openai v1.43.0
+## github.com/sashabaranov/go-openai v1.44.0
 
 LICENSE:
 

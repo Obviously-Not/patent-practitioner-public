@@ -9,7 +9,7 @@ Direct link: [Security tab](https://github.com/Obviously-Not/patent-practitioner
 
 ## Scope
 
-continuation-drafter is a local command-line tool and local web UI. It reads a
+patent-practitioner is a local command-line tool and local web UI. It reads a
 specification and a set of parent claims from your filesystem and sends them to
 an inference backend you choose: a model on this machine (nothing leaves it) or a
 remote endpoint you configure. There is no service operated on your behalf, so the
@@ -39,7 +39,7 @@ took, whether they finished, the hour and the time zone) under a random install 
 the ingest API at the address the release embeds. A report never carries a specification, a
 claim, a file name, a matter, model output, an error message or a server address. Offline mode
 holds reports locally and sends them later; `DO_NOT_TRACK=1`, a licence, or the `ForceOfflineMode`
-policy stops reporting and deletes what is stored. `continuation-drafter telemetry show` prints
+policy stops reporting and deletes what is stored. `patent-practitioner telemetry show` prints
 what is queued.
 
 **On this machine means on this machine, and the binary decides that from the address
@@ -86,13 +86,13 @@ In scope:
   cosmetic one, because a warning that fires on a local call teaches a reader to scroll
   past the one that matters
 - Disclosure of the API key or license keys held in
-  `~/.continuation-drafter/config.json`, including through logs, error text,
+  `~/.patent-practitioner/config.json`, including through logs, error text,
   process arguments, or a loosening of that file's 0600 permissions
 - Vulnerabilities in the local web UI's server: request handling that reaches
   files outside the working set, or that lets another local user or a web page
   in the operator's browser drive the tool
 - Any way past the local web UI's session. The server answers a request only when it
-  carries a session cookie whose secret is kept in `~/.continuation-drafter/session`,
+  carries a session cookie whose secret is kept in `~/.patent-practitioner/session`,
   readable by your account alone, and the browser gets that cookie from a ticket that is
   good once. In scope: a request answered without the cookie, a ticket accepted twice,
   and disclosure of the secret through logs, error text or process arguments

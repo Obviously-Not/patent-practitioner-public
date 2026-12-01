@@ -293,12 +293,13 @@ model being slow or the tool being broken:
 - more `--max-tokens` makes it slower and no more likely to succeed
 
 **Set `--reasoning-effort`.** `none`, `low`, `medium` or `high`; unset keeps the provider's own
-default, which for some models is effectively unbounded. The run now names this case when it
+default, which for some models is effectively unbounded. The digest's steps, unset, ask for no reasoning
+where the model takes the ask, and send no reasoning field to a model that refuses it. The run now names this case when it
 happens: a model that spends its whole output limit reasoning, with no answer, stops with advice
 to lower the effort or choose another model, and its limit is not raised for it.
 
 ```
-continuation-drafter draft --spec spec.txt --parent claims.txt \
+patent-practitioner draft --spec spec.txt --parent claims.txt \
   --model z-ai/glm-5.3 --reasoning-effort high
 ```
 
@@ -383,7 +384,7 @@ two flowcharts), each figure drawn in two ways on each model.
 | `gemma4:31b` | 17.2 GB | 12 | 10 | 11 of 14 | 58.7 |
 
 Resident is the memory in use with the model loaded at the window figures run at, measured on the same
-machine. `continuation-drafter models` suggests the first of these that fits your machine for figures, and
+machine. `patent-practitioner models` suggests the first of these that fits your machine for figures, and
 a figure command with no model names it. A sheet scores 2 when the reader would start from it rather
 than a blank page, 1 for maybe. A gap under 4 points is read as even, so the first set ranked the two even and the second ranks
 `qwen3.8:27b` ahead. On the second set `qwen3.8:27b` drew both flowcharts as the published structure
@@ -450,7 +451,7 @@ becomes `anthropic/claude-opus-4-8`, `gpt-5.5` becomes `openai/gpt-5.5`.
 
 ```bash
 export OPENROUTER_API_KEY=...
-continuation-drafter draft --spec s.txt --parent p.txt --model anthropic/claude-opus-4-8
+patent-practitioner draft --spec s.txt --parent p.txt --model anthropic/claude-opus-4-8
 ```
 
 **Since 2026-08-25 there are three cloud providers, and `--provider` chooses between them.**
@@ -470,12 +471,12 @@ mlx-openai-server, vllm-mlx, llama.cpp's `llama-server`, LM Studio, LocalAI, SGL
 no key, because a server you run does not issue you one.
 
 **Why you might want it over Ollama.** On Apple silicon several of those run requests at the
-same time, where Ollama's MLX engine takes them one at a time whatever `OLLAMA_NUM_PARALLEL`
-says. That matters for the panel and for `compare`, which are several requests each. It is a
+same time, where Ollama's MLX engine took them one at a time at `OLLAMA_NUM_PARALLEL=4`
+(Ollama 0.40.15, measured 2026-11-16). That matters for the panel and for `compare`, which are several requests each. It is a
 property of the server rather than of this tool, so measure rather than assume:
 
 ```bash
-continuation-drafter bench
+patent-practitioner bench
 ```
 
 **Whether it counts as local is decided by the address, not the name.** If
@@ -524,7 +525,7 @@ requests at once the server held the window for.
 
 ```bash
 export ANTHROPIC_API_KEY=...
-continuation-drafter draft --spec s.txt --parent p.txt \
+patent-practitioner draft --spec s.txt --parent p.txt \
   --provider anthropic --model claude-opus-4-8
 ```
 

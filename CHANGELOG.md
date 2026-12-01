@@ -10,6 +10,593 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-01
+
+### Added
+
+- **Passages you choose for the summary, the abstract and the field.** Beside each of those sections you can choose
+  passages of the disclosure; the next draft of the section is shown them as your picks, and still cites each only
+  for what it says. A choice whose passage the disclosure now words otherwise is marked and not sent.
+
+- **The provisional downloads show their coverage first.** *Working draft in Word*, *Specification in Word* and *PDF*
+  open a panel of each section's review mark, open notes, statements still marked, citing no passage or citing a
+  changed one, and the disclosure's passages no statement cites, before the file is saved.
+
+- **Each claim's limitations beside the parent's specification.** Under each drafted claim, its limitations, each with
+  the paragraph of the specification a model read as describing it, shown once a checking model of another maker
+  reads it the same way, and saying who read it. *Open beside the specification* steps through a claim's limitations
+  with that paragraph (at its page when the specification is a PDF) and the drawing sheets its reference characters
+  are on; the claim and the limitation stay in the address, so a reload or a link reopens them.
+
+- **A list before every download.** Before the claims are saved as Text, Word or PDF, as before the reply's Word file,
+  a list of what the matter keeps about each claim: your review mark, the passages saved to it and your notes, the
+  critique's findings, words its text holds that the specification's does not, limitations with no passage shown,
+  and the embodiment the claims were drafted toward. It lists; the file is the same whatever it shows.
+
+- **The parent, said as a fact.** The Claims step says whether the specification is the parent's application as filed,
+  read from its file history, or compares one given separately with that paper paragraph by paragraph, and states the
+  parent's number, filing date and the benefit it claims. You mark the facts read; the mark says when they change.
+
+- **The conversation is shown the part of your work you have open.** A message asked with a provisional section or
+  subsection open is answered with that part's statements and the passages each cites in front of the model, and a
+  quotation of one of those passages is found where it was quoted from; a message asked with an Office action's item
+  open names that item for any action of the matter, not only the latest. The conversation now also records when a
+  message was asked on the Provisional, Figures or Claims step.
+
+- **A provisional statement's passage opens at its source.** *Open beside the disclosure* on a section, or *Open at its
+  source* beside a passage a statement cites, opens three panes: the section's statements, the statement chosen with
+  the passages it cites, and the passage chosen where it came from: among its document's other passages, the cited one marked; a picture with the
+  words read from it and its description; an answer with its question; or, for code a scan read, the file and lines it
+  was read from and the scan's cited lines around it, the region holding the excerpt marked, each region labelled as
+  code or as the scanner's text. When the disclosure has changed since the draft, it says whether the passage now
+  reads otherwise or is no longer there.
+
+- **Continuation claims and embodiments, and provisional sections, take your marks too.** Each drafted claim and
+  each embodiment can be marked reviewed, and says when it has changed since; each embodiment and each section or
+  subsection of a provisional takes your notes, which stay when the specification is replaced. A paragraph of the
+  parent's specification can be saved to an embodiment, which drafting toward it is shown, or to a claim, which a
+  revision is shown, each as your pick. A provisional plan's subsection can be given or relieved of a passage.
+
+- **A paragraph is chosen from a list.** Saving a paragraph of the specification for drafting lists the
+  specification's paragraphs, numbered or not, in place of a number to type.
+
+- **Any evidence can be saved for drafting.** Beside a passage the examiner cited, "Save for drafting" keeps it for
+  that limitation, and an item can keep a paragraph of the specification by its number, for the ground as a whole,
+  so a § 101 item takes one too. The drafter is shown each as your pick, labelled by where it came from, and the
+  item lists what is saved.
+
+- **You can mark an item of the action reviewed.** The mark is yours: it stays until you clear it, and the item says
+  when its draft has changed since you marked it. The Responses step, the Reply step's grounds and the step's summary
+  line show it.
+
+- **Notes on an item.** Each item of the action takes your own notes, kept with the item and, like every note,
+  never written into an export or sent to a model.
+
+- **The Word file is preceded by what the matter keeps about each item.** "Reply in Word" first lists each item with
+  its approach, what waits for you, your review mark, saved passages, open notes, whether the reply mentions it, and
+  any citation whose printed number fetched another inventor's publication. It lists and never blocks the download.
+
+- **A citation note is answered where it is shown.** "I have read both" now sits beside the note that a reference's
+  printed number fetched another inventor's publication, whether or not a model has read the citation.
+
+- **The action's page chooses a limitation.** In the side-by-side view, where another limitation's discussion
+  stands on the page shown is a button that selects that limitation.
+
+- **The Responses step keeps its place on a reload.** The open item, its side-by-side view and the limitation shown
+  are kept in the address, as the Office action step's are.
+
+- **Adding a drafted amendment to a claim you have edited asks first.** The reply shows your wording beside the
+  proposal and offers to replace it with the proposal, to make the change in your wording where it still fits, or
+  to keep your wording. A claim you have not edited is added as before.
+
+- **The Reply step lays out the action ground by ground.** One card per ground, in the action's order, with its
+  claims and references, and either a model's description of it (naming the model that wrote it and the model of
+  another maker that checked it) or the examiner's own words with a button to describe it. The cards describe the
+  action; they do not say whether a ground is right.
+
+- **A revision of drafted claims can be taken one claim at a time.** Each changed claim has its own "Use this
+  claim", Undo puts the set back, and a claim taken is kept with the matter. When a revision holds a different
+  number of claims than the set it came from, it is offered whole, and the step says why.
+
+- **The reply's Word file numbers the pages its introduction refers to.** "Begins on page" is a page field to the
+  section's start: LibreOffice fills it in when the file opens, and Word when the fields are updated, which printing
+  does. Until then it reads "[page]".
+
+- **A provisional matter shows what a draft will read before you draft.** Beside the disclosure, the step lists each
+  mechanism by its reference numeral with its concepts and components, each scanner export's schema version, the
+  passages by source, any concept a loaded export depends on and no loaded export holds, and the fields not drafted
+  from.
+
+- **A digest shows the program's summaries where you read it by file.** At the top, the matter in brief and the
+  matter's summary, then each round's under its heading; each file's summary under its line, and each part's under
+  its own. Every sentence is written from the level beneath it and read by a second model; what the checks set aside
+  is counted, not shown. A sentence held for you to release (a value, a ruling, a silence) shows its words beside a
+  button that releases it, and a release can be taken back.
+
+- **Draft a provisional specification from an engineering disclosure,** a fourth task on the first screen,
+  for computer-implemented inventions. Load a code scanner's concept export files and the client's documents,
+  each document marked as the client's own account or as text a model wrote, give the technical field,
+  and draft. Every statement shows the passages it rests on and what a checking model of another family
+  read it as; questions for the client come with the draft, and their answers are placed in a revised
+  draft you use or leave. A field you or your client corrected in the scanner is read as a person's own
+  account, not as the scanner's description. Beside the draft, a reading list and a field map of what a model recalls the
+  field commonly does, labelled as recall and not a search, which never enter the draft. The draft can
+  become the matter's specification, which the Figures step then reads, and downloads as Word or PDF
+  with the notice on a cover sheet you remove; the step says when the draft has changed since that download.
+  A statement the checking model did not pass, or one resting only on a model's description, carries a review
+  mark in the specification's own body until you mark it reviewed on the step, and the step counts them. The
+  working draft, with every passage and reading beside each statement, downloads as Word. The clean specification can
+  follow your own form: load a specification of yours, say which section each of its headings is, and its sections
+  come in your order under your headings. The drafting is Beta and has not been measured against
+  filed specifications yet: read every statement against the disclosure. The disclosure stays on this
+  machine with the matter, and a model off this machine is used only once you acknowledge, for that
+  matter, that its disclosure may be sent.
+
+- **The digest states a ruling a paper makes, attributed to that paper and checked like every other
+  statement,** in the program and in the exported document. Where a passage reported a ruling (a claim
+  allowable if rewritten, a ground of rejection), the digest showed only the passage's words and left it
+  out of the export; it now writes the sentence, naming the paper it comes from, and the checking model
+  reads it against the passage like any statement. A sentence that states a ruling or a reading of a
+  reference no passage states is shown as the passage's own words. A digest made before this keeps such
+  passages as it showed them until it is run again.
+
+- **The digest holds a restated ruling, a stated silence and a summary's value for you to release,**
+  until the checking model's reading of that kind of statement has been measured. A sentence the checking
+  model passed that restates a ruling or a reading of a reference, or says a document is silent on
+  something, is shown as its passage's own words, with the program's sentence beside "Release the program's
+  sentence" so you read what you would release, and is left out of the exported document; once you release
+  it, the sentence is shown and exported, and it is held again if a later check changes it or you take the
+  release back. A summary holding a number, date or claim number is held the
+  same way, with what it rests on shown in its place. A digest made before this is held the same way
+  when it is next opened.
+
+- **The digest's checking model now also decides whether a sentence states a silence, a hedge or a
+  teaching its passage does not.** A sentence saying a document is silent on something, one that makes
+  optional or conditional what its passage states outright, and one saying a reference teaches or
+  discloses what its passage words differently, are written and checked against the passage like every
+  statement; one the checking model reads as saying more or less than the passage is shown as the
+  passage's own words. A digest made before this keeps what it withheld until it is run again.
+
+- **The digest writes and checks statements from a paper in any language the models read.** A file
+  that is not in English is digested like any other, each statement checked against its passage by the
+  checking model, which refuses what it cannot read; the file's line in the digest no longer says it was
+  not read as English. A digest made before this keeps such a file's passages as it showed them until
+  it is run again.
+
+- **The model that chooses how to answer a message now also reads what it names,** the Office action, the
+  statutes of its rejections, the kinds of item, the references and the paper, in whatever words the message
+  uses, and the digest's view. The examiner's citations, the reply drafted and checked, and the papers put first
+  follow that reading, so "the anticipation rejection" or "the restriction" is read for what it asks; dates,
+  claim numbers and patent numbers are read as printed. A message whose reading names nothing leaves everything
+  open, as before.
+
+- **The checking model now reads whose words each passage under a digest summary holds,** the paper's own or
+  words it quotes from someone else, so a summary joins only what one source says, whatever quotation marks a
+  passage carries. A passage it has not read stands on its own in the summaries. A digest's summaries made
+  before this are written again with the next digest.
+
+- **The checking model now decides each digest group's question,** reading whether it asks something each
+  member's passage answers and whether it says anything none of them says, so a question written in other words
+  than the passages' is read for what it asks. A group that loses a passage that does not answer its question
+  has its question read again against the passages that remain. The question is checked by a model of another
+  family than the one that wrote it: with a grouping model of the checking model's family chosen in Settings,
+  each question is shown unchecked and marked so.
+  A question the checking model passed says that how well that model reads a group's question has not been
+  measured yet, and the digest counts, in one note, the statements it passed whose reading of a hedge added or
+  dropped has not been measured either, so you know which readings to weigh. A digest made before this shows both
+  too.
+
+- **The checking model now reads the claim a digest statement names** ("regarding claim 7", "in claim 3") as
+  part of the sentence, beside the words of the paper the claim was taken from. A sentence whose passage it
+  reads as right and whose claim it reads as wrong is shown without naming a claim, and the digest says how
+  many were. In a digest made before this, a statement naming a claim says the claim has not been read, and
+  so does one whose claim a later check placed again, until the digest is run again.
+
+- **Beside each digest statement, the notes are now facts about its passage:** that the same words appear in
+  another file, and that the passage is in text whose visibility on its page could not be checked. Whether a
+  sentence says more, less or other than its passage is the checking model's reading, which decides whether the
+  sentence is shown. A digest made before this shows the same two notes and no others.
+
+- **The checking model now decides whether a summary's numbers, dates and claim numbers stand in what
+  it summarises,** so a value its source writes another way (a range of claims in words, a date in
+  another form) is read for what it says. A summary is shown only when the checking model's reading of
+  it accounts for every word of it, each part resting on what it cites.
+
+- **Copy for Word copies your reply's text with its paragraphs intact,** beside Reply in Word on the
+  reply to each action. Word pastes each paragraph as its own, with each section heading of the
+  action's items in bold, the same paragraphs the Word export's remarks carry; anywhere else it pastes
+  as plain text with a blank line between paragraphs. It copies the reply as you last typed it, and
+  leaves the caption, conclusion and signature block to the Word export.
+
+- **Rename a part's number or name beside the drawing, and every figure follows,** lettered words
+  included. The specification is not changed: each place it names the part is listed with the change
+  marked, checked where the number says which part is meant, for you to reword, apply or leave. A reply
+  exports applied changes as amendments to the specification; a figures or continuation matter downloads
+  the changed specification with a list of what changed, and a figures matter the amendment form too.
+  35 U.S.C. 132(a) is quoted beside them.
+
+- **Every run shows how long it has been going and, once one like it has finished on this computer,
+  about how long is left.** A line at the top of every screen lists each run in progress. The time
+  left is given as the range runs like it took on this computer, and reading a matter's papers,
+  checking statements, drafting a reply's items and reading drawing papers narrow it to one time as
+  their steps finish. A run on a model that has to load first counts the loading in. The figure
+  estimate reads every figure drawn on this computer with that model, from any matter.
+
+- **Every run that calls a model has a Stop beside its time,** in the line at the top of every screen,
+  and a stopped run says it was stopped, on every screen and in every tab following it. A stopped
+  figure keeps its reading of the specification once that reading is finished, and drawing it again
+  with the same model starts from it, with Read it again beside Draw to start over. A local model stays
+  loaded after a Stop, so the next run starts at once.
+- **The matter list shows each reply's estimated first due date** under its matter, with the same
+  words, mailing-date note and warning as the matter's own header, and names the matters whose date
+  falls in the next 30 days. The window is a setting under Settings, The matter list. A matter whose
+  record holds a reply after its Office action shows no date.
+
+- **The matter list can be ordered by client or by estimated due date,** soonest first, and filtered
+  by a matter's name or client. Press `/` to reach the filter and Escape to clear it.
+
+- **The theme is System, Light or Dark** in the menu. System follows the computer's own setting,
+  including after Light or Dark has been chosen.
+
+- **A tab left in the background shows a drafting run's progress in its title,** in the program's own
+  words, then Finished or Stopped.
+
+- **Group shapes, name new parts and letter words in the drawing editor.** Select several shapes with
+  Shift-click or by dragging across the sheet, then make them one part or group their parts under one
+  reference character, which is lettered with a freestanding arrow toward them. Add, move, reword or
+  delete a word on the drawing; the program letters it at the sheet's lettering size. Each change is kept
+  with the drawing as one version, which one Undo returns.
+
+- **A figure can start from another figure's drawing.** On the New figure tab, a brief can be drawn
+  starting from FIG. 1's drawing, with no model: its shapes, labels and way up are kept, and the sheet's
+  facts list each part to rename or delete for the new figure.
+
+- **Drafting shows who performs each step, and leaves the choice to you.** When a claim's steps are read as
+  falling to different parties, a note says which party performs which of its steps, in the claim's own words, on
+  the Draft step, in the conversation and from `draft` and `bestpractice`. No claim is changed for a note: changing
+  who performs a step can change what the claim covers, and needs support in your specification. To make a change,
+  say what it is in the revision instruction and compare the result. The notes are kept with the matter while its
+  claims are the ones they describe.
+
+### Changed
+
+- **The matter list, hidden, is one labelled row on a narrow window.** It reads "Matters" with *Show* beside it on
+  one line, and the hidden strip in a wide window shows only its arrow.
+
+- **The best-practices review's options and JSON name what it reports.** `draft --best-practice-review=false` skips
+  it, in place of `--best-practice-loops` and `MAX_BESTPRACTICE_LOOPS`. `draft --json` gives `craft_notes`,
+  `best_practice_flags` and `best_practice_shortfall` (why a review did not finish), with no `best_practice_loops`;
+  `bestpractice --json` gives `claims_noted`, `craft_notes` and `best_practice_flags`, in place of
+  `claims_flagged`, `defects` and `set_flags`. The limitation audit's suggestions in the conversation are notes too.
+
+- **A figure whose drawing names an anchor with an empty mode is drawn with a lead** rather than refused and asked
+  again.
+
+- **A checking model of another family now reads each sentence of a chat answer** for a statement of an outcome,
+  of why an amendment was made or whether it was needed, or of what a search shows about whether something is new
+  or patentable, and the answer carries the matching note; an answer it could not read in full says so. Passages
+  found by a search of the papers no longer carry a mark for holding a negation or modal word.
+
+- **`license` and `activate` are the licence commands;** the `upgrade` command, which in every build said
+  there was nothing to buy, is gone, and the next steps no longer point at it.
+
+- **The command is now `patent-practitioner`,** matching the product's name, and its settings and matters
+  live in `~/.patent-practitioner`. The first start of this build copies the folder an earlier build used,
+  `~/.continuation-drafter`, and leaves the old one as it was, for you to remove when you are satisfied; if
+  the copy cannot be made, the old folder stays in use and nothing is lost. The download names are unchanged
+  for now, so an installed copy finds this release and updates as before.
+
+- **Each drafted claim's comparison with the parent's claims is read by a checking model of another family,**
+  limitation by limitation: which parent limitation a drafted limitation corresponds to, and whether it is the same,
+  narrower, broader or recited differently. The program counts that reading into what each claim keeps, adds and
+  narrows, so a limitation differing from the parent's in one verb, or negated, is shown as not kept. The reading is
+  made once for the claims and kept with the matter; with no checking model to read it, each claim says it was not
+  read. In the app the comparison offers **Read against the parent's claims**; `draft` reads it after drafting.
+
+- **The judge's criterion of a claim reciting a concrete mechanism, rather than a bare result, is named
+  `mechanism_concreteness`,** for what it scores. Its definition, its maximum
+  of 15 and its veto are unchanged, and its prompt line no longer names a statute. `judge --json` reports
+  its mean under the new name, and scores carry the rubric version `judge-rubric@1.4.0`; a report from
+  `judge-rubric@1.3.0` or earlier names the same criterion `eligibility`.
+
+- **The drafter is asked to say of an amendment what the claim is amended to recite,** the words that
+  support it and how they differ from what a reference describes, and to leave the reason for it, and what
+  it does to a rejection, for you to state. The reply sample opens on a run drafted that way.
+
+- **A digest also writes an account of each part of the matter, kept with the digest.** Once a digest
+  finishes, it writes a short account of each section of a paper, of each paper, of each round of the
+  file history (what each side raised and how the other answered) and of the whole matter, with a
+  sentence or two above that; each sentence cites what it rests on and is checked against it by the
+  checking model, which passes a sentence joining what several of them say when they support it read together.
+  They are shown where you read the digest by file. A digest therefore takes longer and makes more model
+  calls than before, on the proposing and checking models unless Settings names others. Every sentence
+  reports what a party stated; none is a reading of a rejection or a forecast.
+
+- **A remote provider runs ten calls at once,** where it ran three: a panel's rounds, a reply's items,
+  and now a panel's adversarial pass over each draft, both orders of every round of `compare`, each
+  figure's parts in `figure brief`, and the papers a question finds to read again. On a model server you
+  run it is still one at a time unless Settings, or the number the server declares, says more, and
+  `CD_CONCURRENCY` still overrides both. Settings shows the number a provider runs at.
+
+- **A run's usage counts any request a provider refused as rate-limited** (HTTP 429), each waited on and
+  asked again, so a run says whether its calls at once met a limit.
+
+- **The continuation sample opens with its embodiments found as well as its claims drafted,** one saved
+  run each, said as such until you change them or run discovery again.
+- **Untitled matters are named by their kind** ("Untitled reply", "Untitled continuation", "Untitled
+  figures") in the matter list and on the start page, so two new matters can be told apart.
+- **Dates read one way on every screen,** as "July 8, 2024", in the record panel, the action's heading,
+  Papers and the claims each table names.
+- **Buttons and file pickers look alike wherever they appear,** the conversation shows on a matter's
+  steps only, the reference characters beside a figure are listed in number order, and the figure tools
+  on Claims stand after the drafted claims.
+
+- **Sizes are given in one unit everywhere,** the binary gigabytes a computer's memory is measured in,
+  so a model's size and whether it fits this computer are worked out alike.
+
+- **The specification's size on the Embodiments step says what it is:** tokens estimated from its
+  length, beside the chosen model's window.
+
+- **An address that names no page in the program says so** on the start page.
+
+- **Each step opens with where it stands:** the papers the record holds and the dates not yet confirmed,
+  the Office action's items, the claims it examined, how many items have an approach, a draft or a part
+  waiting for your review, how many items the reply mentions, the embodiments kept and the claims
+  drafted. A step with nothing to count yet keeps its description.
+
+- **The start page, the empty steps and the quit screen are worded afresh,** more warmly and as
+  plainly as before.
+
+- **The models page says once when this computer's memory could not be read,** where each model's fit
+  was blank.
+
+- **Each sample opens on what the program made for it:** the reply sample on its drafted reply's review,
+  the sample with a drawing objection on its action, the continuation sample on its claims and the
+  figures sample on its figures. The continuation and figures samples now carry a saved run of the
+  program, as the reply sample does: claims drafted by `qwen/qwen3.8-27b` with the critique of them, and
+  FIG. 5 redrawn from its sheet on file by the same model, each saying so.
+
+- **Papers shows each paper in its slot,** with its date, or says why the slot is wanted while it is
+  empty; a pasted application shows in its slot too.
+
+- **The start page belongs to no matter.** The title returns to it from anywhere, it offers the matter
+  you worked on last to continue, and opening the program shows it.
+
+- **Next steps read as one sentence each,** in order, with a failure's first step marked "Do this first".
+  The advice to prefer a local model is given only while the model chosen is not one.
+
+- **A matter's name in the sidebar uses the sidebar's whole width.**
+
+- **The model list marks the model in use,** and the conversation's prompt fits the matter's task.
+
+- **Each figure has its own tab,** beside New figure and The set, with the sheet on the left and its
+  reference characters or its paragraphs of the specification on the right, each character marked where
+  the specification names it. The tools under the sheet are folded by kind. A part that names others is
+  shown as a group.
+
+- **Every edit of a figure keeps its sheet the way up it was,** an edit of its source and a deleted part
+  included; a model's drawing, redrawing or revision chooses the way up again.
+
+- **A grouping that leaves statements out keeps its groups.** When a digest's statements are grouped
+  across files, a grouping that leaves statements out of every group keeps the groups it formed, however
+  many it left out; the record says how many, and those statements are shown by file. One that places a
+  statement in two groups is still set aside. The record says how many calls the statements were grouped
+  in.
+
+- **A digest puts a statement whose negation reads differently from its passage's to the second model,**
+  which shows it, or turns it into the passage's own words when it reads the statement as reversed. Such a
+  statement was left out before any check, and on public file histories almost none reversed its passage:
+  most were read as reversed only because of where a colon or a comma fell. A digest made earlier keeps
+  what it showed. From this version on, a digest a later version made is read as it was; opened in
+  v0.16.0 or an earlier version, a digest this version made is checked again under that version's older
+  checks, which can leave out statements this version shows, and the marks you set on them.
+
+- **A digest's sentence says where its passage stands.** On a claims paper a statement inside a claim says which
+  claim recites it ("recites, in claim 8, that ..."), and one in the remarks after the listing says they are the
+  applicant's remarks, so an argument is not read as claim text. On an Office action, a statement inside the
+  examiner's discussion of a claim says which ("states, regarding claim 6, that ..."); where that cannot be told,
+  the sentence names none.
+- **A withdrawn claim your reply amends is checked as amended.** When your reply changes a withdrawn
+  claim's text, every check that reads an amended claim reads it too, whether you typed it as withdrawn or
+  with no status: its support, the placeholder terms it adds, the statements of its support and what
+  distinguishes it, proofreading, a rewritten dependent claim, entry after a final action and the
+  interview summary.
+
+- **Checks and scoring run in the conversation.** Finding a claim set's defects, reviewing its craft,
+  reporting the limitations it does not need, and scoring it on a panel of models are each asked for in
+  the conversation, where their result is kept with the matter; panel scoring is also the `panel`
+  command. The local interface's separate request routes for them, and a chat turn that waited for its
+  whole answer, are retired.
+
+- **Reference characters are placed about ten times faster on a busy figure,** so an edit on a figure
+  with many parts answers in seconds. A drawing asks for at most 150 reference characters, words and
+  section lines to be lettered; a model's drawing past that is sent back to be drawn with fewer, as for
+  any other limit.
+
+- **A figure sheet and its copies hold the drawing alone,** as a filed sheet does: the PDF, PNG and SVG,
+  and the copies for Inkscape and Visio. The maturity notice is at the foot of every screen of the
+  program, the Figures tab included.
+
+- **The facts measured over a set of figures are folded** under one line, beside each sheet's own.
+
+### Fixed
+
+- **When a revision changes a claim's wording, the claims that depend on it change too.** The revision also rewrites
+  each dependent that used the old wording, or removes it when what it adds has no support once the wording changes.
+  The claim and its dependents change together or stay as they were, and the progress log says when a change could
+  not be made. A whole-set revision you did not direct changes only the claims the critique flagged and the claims
+  that follow them.
+
+- **The critique's suggestions keep what a claim is about and use the specification as it stands.** For a claim the
+  specification does not describe at all, the suggestion is to remove it.
+
+- **A claim the revision finds unsupported is removed by the program, and every other claim keeps its place.** The
+  revision's other changes are kept, the claims left are numbered from 1, the claim numbers they name are updated,
+  and a claim that depends only on a removed one goes with it. The progress log names each claim removed. Where that
+  cannot be done safely, or a claim is one you reviewed, every claim is kept and the log says why. A revision you
+  direct that leaves anything but a claim in a claim's place is not used, and the log says so.
+
+- **Your work on an item follows it when the action is read again.** A re-read that words an item's heading,
+  claims or ground differently now carries the item's review mark, the notes you put on it and the passages you
+  saved to its rejection, as it already carried its approach and drafted parts. A mark left on an item the new
+  reading no longer states is listed with the other earlier work, to move or discard.
+
+- **A provisional specification drafts in full with a thinking model at a remote provider.** Every
+  step of the provisional task (the knowledge guide, each section, the questions, the answer round, the
+  rewrite and suggestion steps and the checking model) now asks for no reasoning unless you name a
+  reasoning effort, as the digest's steps do. A thinking model left to its provider's default could
+  spend its whole answer thinking, so a section came back empty and was shown as silent. A model that
+  does not take the setting is asked without it, and an effort you name still reaches every step.
+
+- **A rejection an Office action withdraws is read as withdrawn in that action.** When an action
+  takes back a ground the earlier action stated, a checking model reads which of the action's own items
+  and of the earlier action's items each such sentence withdraws. A withdrawn item is no longer listed
+  among the action's rejections to answer, the record's account lines say the ground was withdrawn in
+  that action, and the comparison with the earlier action shows the examiner's sentence beside the item
+  it withdraws. The checking model is one of another lineage than the model that read the action (the
+  digest's verifier unless you choose one); where none can read an item, the item stays as read. An
+  action read before this is read for its withdrawals the next time its papers are read, without being
+  read again whole.
+
+- **A document's text that imitates the markers the digest puts around it stays the document's text** when it is
+  sent to a model, however long the run of characters it uses. Before, a long enough run could leave one of the
+  markers whole inside the text.
+
+- **A model you load in LM Studio under your own identifier has its context window read from LM Studio,**
+  as one loaded under its model name already did. Before, the program found
+  no stated window for that name and measured it with test prompts before the run began.
+
+- **Chat, skills, a reply's items, record readings and figures follow `CD_REQUEST_TIMEOUT_SECONDS`
+  and `OPENROUTER_BASE_URL`,** as drafting and revising already did. Before, they used the built-in
+  per-call deadline and sent OpenRouter requests to its public address whatever the variable said.
+
+- **A model distilled from another reads as the model it was distilled from** when the program keeps a
+  model from scoring work by its own family. DeepSeek's R1 distills (`deepseek-r1:14b` and `32b` on Qwen,
+  `70b` on Llama, and the hosted `deepseek-r1-distill-qwen` and `-llama` models) were read as DeepSeek by
+  their names; they now read as their base model's family, in every form the name comes in: a hosted name
+  such as `deepseek-r1-0528-qwen3-8b`, and a bare name as a local server reports it, such as
+  `DeepSeek-R1-Distill-Llama-70B`. An R1 tag or name whose base is not stated reads no family, and the
+  scores say so, as they do for any model whose family cannot be read.
+
+- **`export` now writes a PDF when `--out` ends in `.pdf`,** as the help says the format follows the
+  file's extension; before, a `.pdf` file without `--format pdf` held a Word document. And a PDF
+  exported with no `--title` is headed "Draft continuation claims", the default the help names, as
+  every other format already was; a blank `--title` takes the same default in every format.
+
+- **What a run cost now includes the calls a provider charged for and the run could not use,** and
+  the companies that read the specification include those calls' hosts. A model that spends its
+  whole output limit reasoning, repeats itself until the limit stops it, stops at the limit mid-answer,
+  answers with nothing, or is found to have read only part of what it was sent is still billed by the
+  provider; such a call now counts in the cost line and
+  the "sent to" line, including on a run where every call ended that way, which before showed neither.
+
+- **The claims step lays out the examiner's citations only for a rejection over a reference;** a
+  rejection under 35 U.S.C. 101 or 112, or for double patenting, shows no table, where a table could
+  carry another rejection's citations.
+- **A claims paper's printed margin line numbers are no longer read as words of its claims.**
+- **The action's summary counts every kind of item it states,** requirements included, the same on the
+  action step and in the Word report.
+- **An action whose text states no period for reply says so** in the matter's header, the matter list
+  and the action step, rather than showing no date.
+- **The conversation's count of the file history matches Papers,** and says which papers are not read as
+  text; a record holding none it lists shows no empty Prosecution record panel.
+- **The way back from Models and Settings names the matter it returns to,** a rule quoting a quoted
+  word reads with single inner marks, the claims list beside the draft no longer cuts a word or a
+  number short, and a tab's progress count shows on every step.
+
+- **A PDF prints every character its font holds, and names one it cannot print.** Curly quotes,
+  apostrophes, dashes, the ellipsis and the other punctuation of the PDF's built-in font are printed as
+  written. A claim holding a character that font has no shape for, such as a Greek letter, a
+  mathematical sign or an arrow, is not printed with another character in its place: no PDF is written,
+  and the message names the character, the claim and its position, with steps to export as Word, which
+  keeps every character, or to write it another way.
+
+- **Punctuation in more PDFs reads as written.** A PDF you add whose fonts carry only a standard
+  Windows character set, as some word processors and this program's own PDF export write it, reads
+  its curly quotes, dashes, ellipsis and similar punctuation as written.
+
+- **A drawing sheet in a Word document says it is a preview.** A sheet set after the claims or a reply in
+  a Word document is shown smaller than its full size, and its caption now gives the percentage and says
+  the sheet's PDF is drawn at full size. An A4 sheet leaves its caption room on the same page.
+
+- **The start page no longer shows the last matter's Prosecution record,** and a matter's own files no
+  longer carry over to the next matter opened.
+
+- **A sample's dates are counted as if its reply were filed on time,** on the last day of its period, and
+  say so, where they counted a filing today against an action years old.
+
+- **In dark mode, date pickers, file inputs and every menu follow the theme.**
+
+- **A paper's date says when you entered it** ("Date entered by you.").
+
+- **One claim is counted as 1 claim.** A claims paper or a claim group that holds a single claim is
+  counted as "1 claim" in its line, and a rejection, an item or a list that names a single claim reads
+  "claim 4".
+
+- **A long rejection is one line.** In a digest read by level or by file, a rejection, objection or
+  requirement that runs over a long stretch of its paper is shown once, with all its statements under it.
+
+- **A claim group's heading says what each claim prints.** A claim that refers to a later claim is named
+  with the number it prints, and a claim printed without words, such as a canceled claim, is named as
+  referring to no claim rather than counted among the dependents.
+
+- **Added words are dated to the claims paper that added them.** Words added beside a deletion in double
+  brackets, or in a new claim's opening words, are placed in the claims paper that added them, not in a
+  later one that prints them again.
+
+- **Papers with no date are not counted as a round.** The matter's count of rounds opened by an action
+  leaves them out whatever their order, and they are listed in the record's order. A ground of rejection
+  that an action with no date also states is said to be stated in earlier actions and in actions with no
+  date, not in earlier actions only.
+
+- **A changed file's statements are shown by file.** In a digest's *By file* view, a file changed since
+  the digest read it shows its statements as their passages and says it changed, where it showed none.
+
+- **Each round keeps its own account.** On the matter page, two rounds opened by actions of one kind on
+  the same date each show their own account.
+
+- **An Advisory Action is not read as the latest rejection.** The matter's account names the final action
+  before an Advisory Action as the latest action that rejects claims, and lists a rejection the Advisory
+  Action's reading holds as stated after it.
+
+- **A file no longer in the matter shows its statements by file.** In a digest's *By file* view, a file the
+  digest read that has since left the matter shows its statements as their passages and says it is gone.
+
+- **By file keeps the marks you just set.** A statement flagged or checked while *By file* was loading is
+  shown with its mark, not as the view from before it.
+
+- **A note named with a period is read by its headings.** Your own text, pasted or given as a text file,
+  opens onto its markdown headings whatever its name, such as "Call with Dr. Smith"; a Word document or a
+  web page keeps its own.
+
+- **A digest run on a model through OpenRouter, OpenAI or Anthropic checks its statements.** Its
+  checking, group-checking and note steps now name the fields of the answer they ask for, so a
+  provider's model answers in the shape the program reads; the checks had stopped after three
+  batches, and a grouping could come back empty.
+- **A turn in the conversation that did not work no longer stops a later one being acted on.** Starting
+  a digest or approving a plan from a later answer works at once, where it asked for a reload.
+
+- **The drawing editor draws a pasted SVG without running anything in it.**
+
+- **Editing a figure keeps its sheet the way up it was, and the labels you did not touch where they
+  were.** Moving, pinning or releasing a label, renaming a reference character and undoing hold every
+  other label in place unless the label you moved now meets it. A changed drawing is laid out afresh.
+
+- **Pinning a pinned label, or moving one to where it stands, keeps no new version,** so it costs no
+  undo step.
+
+- **A continuation's only figure is listed as "the single view",** as its sheet prints it.
+
+- **Reading the briefs again keeps the briefs you described yourself.**
+
+- **A figure job the page loses track of is named,** and a hint says why labels cannot be dragged while
+  a figure's run is going.
+
+- **A Visio copy's words keep their size when Inkscape imports it.** A flowchart's or block diagram's
+  `.vsdx` copy, imported into Inkscape, now sets each box's words, the sheet number and the figure label at
+  the sizes the sheet uses, where every label had come out at one small size. Inkscape's Visio import sets a
+  box's lines on one line, so the SVG copy for Inkscape remains the one to finish a sheet in Inkscape.
+
 ## [0.16.0] - 2026-11-15
 
 ### Added
