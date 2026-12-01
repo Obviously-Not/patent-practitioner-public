@@ -10,6 +10,142 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-01
+
+### Added
+
+- **Provisional drafts handle time limits and stopped runs.** A run that reaches its time limit is marked incomplete and
+  does not replace an existing draft. If there is no earlier draft, a partial draft may be saved if it has at least one
+  drafted statement. It is marked as incomplete on the Provisional step, in Word and PDF downloads, and in the client
+  questions, and it cannot be used as the matter's specification. Saved notices remain after a restart. Stopping a run
+  before it starts saving keeps its new draft from being saved. If a save fails, the program tries to restore the earlier
+  files and names any it cannot restore. Answers based on a draft that has since changed are not saved. Using a draft as
+  the specification waits up to 10 seconds for its files to be free, and if the specification cannot be saved, the
+  earlier one is kept.
+
+- **A provisional draft can take its title from the disclosure.** A title you type is used first, then the title a
+  disclosure export gives, then the matter's name. If exports give different titles, none of them is used and a draft
+  waits until you type one or remove a file. The Provisional step, the working draft and the cover sheet of the Word
+  and PDF downloads say where a draft's title came from, and for a title from the disclosure, who it says wrote it and
+  that the program has no record that anyone reviewed it. The cover sheet can be removed, and nothing in the
+  specification itself says this. Typing a title makes it yours, even when it is the same one. For a draft made before
+  this, it says that the title's source was not recorded. The button that offered a concept's name as the title is gone.
+
+- **A disclosure's ZIP is read as it was downloaded.** Add the ZIP, or the `disclosure.json` in it, under the export
+  files. Two disclosures whose files have one name are kept apart, and a disclosure exported again under another name
+  keeps the passages you chose and the plan's.
+
+### Changed
+
+- **Only what describes the idea is drafted from.** A disclosure export can say which of its fields describe the idea.
+  The others, such as the agreement to the terms, who the idea was shared with and who helped, reach no drafting
+  prompt. When a file does not say, only its text fields are used, and a notice says to read them. A matter drafted
+  before this still opens; bringing it up to its disclosure marks the statements that cite a field now left out.
+- **A provisional step goes on when its page is reloaded or closed.** Opening the matter again follows it, and Stop
+  still ends it. A draft used to stop after two minutes with no page open, and nothing of it was kept.
+- **Each step has one prominent action, in the program's teal.** The most likely next action of a step is filled in
+  teal; a card's or a row's main action takes a pale teal tint; other actions are outlined in grey or are plain text.
+  Hovering changes a button's fill and nothing moves.
+- **The matter list is a light column beside the work,** with the selected matter in a pale tint, and the dark theme
+  keeps it a step darker than the page. The note on estimated dates shows in the list only when the list shows a due
+  date.
+- **Text uses five sizes** (12, 14, 16, 20 and 24 px), so headings, text and labels are told apart at a glance.
+- **An error appears under the button that caused it,** as a card with a red edge, and in the lower right corner when
+  no button caused it.
+- **Instructions you read once fold under "How this works".** Each step's keyboard keys are open the first time a step
+  shows them and then as you last left them.
+- **A provisional draft's section headings say where each section stands:** how many statements it holds, how many the
+  checking model did not pass, and whether you marked it reviewed. A heading folds its section when you are done with it.
+- **Every control in the side rail is at least 24 px tall.**
+- **An outlined button's label is in the program's teal,** so it reads lighter than a tinted main action. The start page
+  offers its two extra reply samples as plain links.
+- **The list before a download reads as a table:** each claim, item or section on one row, with the download and Back at
+  the top of a long list as well as the foot.
+- **A digest's statements are separated by a rule,** and a chosen passage's heading reads as a heading.
+- **A quotation found word for word on the action's page reads as text with a check mark before it,** where a whole
+  green paragraph made it hard to read. A guidance's date is printed once.
+- **Counts read correctly:** a matter with one turn says "1 turn", and a single fact added from the claims says "It can be
+  taken out again".
+- **Usage reports name provisional drafting.** Drafting a provisional, placing the client's answers in it and drafting
+  one of its sections again are now reported as `provisional`. They were reported as `other`. What else is reported
+  does not change.
+
+### Fixed
+
+- **Changing the provider during a run no longer sends its text elsewhere.** Whether a run's text may leave this
+  computer was decided from its models' names, and some models were connected later, by what their names meant then. A
+  model name with a slash can mean a local model under one provider and a remote one under another. So a provider
+  changed in Settings during a provisional matter's draft could send the drafted claims to a remote reviewer without
+  the matter's acknowledgment. A long digest could send its last steps text from a file kept on this computer only.
+  Each connection is now checked by the address it was made to call, and a checking model by where the text was really
+  made. A review that is refused says so and the draft stands. A refused digest step stops and says why.
+- **Claims and readings keep where they were made.** Reading drafted claims against the parent's, and reading which
+  items an action withdraws, could send a remote checking model text that was made on this computer. The comparison
+  also never asked a provisional matter's acknowledgment. The program now keeps which claims, word for word, were made
+  off this computer, and where each action was read. A remote checking model is sent only those. Anything else counts
+  as made here, including claims you edit and everything saved by an earlier version. It still opens, and a checking
+  model on this computer can still check it.
+- **A disclosure keeps its protection.** A digest with a remote step now needs a provisional matter's acknowledgment as
+  well as the digest's own yes. A matter that has been worked on as a provisional keeps needing it after its task is
+  changed or its files are removed. A chat turn asks again before its answer. A draft or revision whose matter is
+  deleted before it begins stops. When a matter cannot be opened, the page no longer keeps the previous one's text.
+- **A passage you marked reviewed on an Office action stays on its rejection.** The mark is kept by the rejection
+  itself, so a newer paper, or a re-read that orders the rejections differently, no longer moves it onto another
+  rejection, and a re-read that rewords the rejection carries it along.
+- **A plan of the detailed description keeps the words of each passage it rests on.** When a document is replaced
+  and a passage moves within it, the plan follows the passage; when the passage is now worded otherwise, the plan
+  says so and the draft waits for you to choose its passages again, rather than drafting from other words.
+- **A provisional run goes where the model picker shows.** Each draft, answer round and section redraft carries the
+  provider you chose, so a model chosen at OpenRouter is no longer sent to this computer's Ollama. A model name sent
+  to Ollama, which does not list it, is refused with that reason.
+- **A revision that deletes the words a critique found unsupported is kept,** however much shorter it makes the
+  claim. A shorter revision that drops any other words is still refused.
+- **The client's answers reach the draft with their questions,** so a short answer such as "no" or a value is read
+  against what was asked. The question is never cited as the client's words.
+- **An export is never read as the client's words.** A damaged, wrapped, joined or renamed export added as a document
+  could be, and the advice for a damaged one was to add it that way. It is now found by its contents, whatever the
+  file is named. A damaged JSON file is refused, and the message says to export it again. One saved with a byte order
+  mark is read.
+- **A question to the client says only what was read.** When no checking model had read whether a sentence used a
+  number that a check flagged, the question said that the draft stated it. It now says which part of the disclosure the
+  sentence cites, what was flagged there, and that this was not read. The same goes for a sentence the code
+  contradicts.
+- **The conversation is told when the draft open beside it is incomplete.**
+
+### Also in 0.17.0
+
+These shipped in 0.17.0 and were missing from its notes.
+
+- **An Office action read side by side with its sources.** Each item of the action opens in three panes: the claim's
+  limitations, the examiner's words on the action's page, and the cited evidence highlighted on its page. An items
+  navigator, a claim selector and keys (J and K) move through them, and the view is kept in the address.
+- **The examiner's discussion of each limitation is read by a model** and checked by a second model of another maker,
+  and the citation tables are built from that reading. A drafted amendment replaces the words it changes inside the
+  claim.
+- **A citation audit.** When the number an action prints fetches a different publication from the one its passages
+  match, the item says so, and keeps your note that you have read both.
+- **A section 101 view:** the examiner's basis, the dated guidance and the specification's paragraphs, side by side.
+- **Drafted arguments and amendments name the limitation they speak to,** with their evidence a click away. A model of
+  another maker reads every drafted point for a verdict, a forecast or a reason given for an amendment, and holds any
+  such sentence back.
+- **The Office Action Summary form's boxes are read from the page** by a vision model and checked by another maker.
+- **Each unit of a reply says where its words came from,** the reply has a formal preview, and passages found by a
+  search can be saved for drafting.
+- **Papers:** the file history can be fetched by patent or publication number; any kept paper opens inside the
+  program, beside the work, and two can be open side by side; a paper takes your notes; every kept paper can be
+  copied out as one zip; proposed claims can be read from a Word file; a reading's cited references are fetched when
+  it is stored.
+- **The reply:** a notice of allowance can be answered by an amendment under 37 CFR 1.312; every caption fact shows
+  where it was read and can be corrected; drafting instructions are kept for every matter; canceled claims are listed
+  on one range line, with a status sentence opening the remarks; your name, registration number and telephone are
+  kept once and filled in; the matter list names each matter's application number; a matter whose own application is
+  allowed or issued says so.
+- **Provisional specifications:** the disclosure is read by kind; the client's questions are sent or kept back one by
+  one; one section can be drafted again; the detailed description is drafted from a plan; pictures are read into the
+  disclosure; figure lines are proposed; your standard paragraphs are used.
+- **Claims and figures:** a claim is cut one way, with its lead-ins as limitations of their own; the claim listing
+  marks each claim's dependency; figure lines are shorter; a photo taken on a phone is read the right way up.
+
 ## [0.17.0] - 2026-12-01
 
 ### Added

@@ -1,4 +1,4 @@
-# patent-continuation
+# patent-practitioner
 
 > **This is a distribution repository.** It carries the documentation and the
 > released binaries. The source lives in a private repository and is not
@@ -7,10 +7,11 @@
 > overwritten by the next one. Bug reports and feature requests are welcome in
 > this repo's issue tracker.
 
-> Continuation-claim **drafting** pipeline for licensed patent practitioners,
-> shipped as a **Go binary**. A specification plus a set of filed (parent) claims
-> goes in; drafted continuation claims come out, refined by a cross-family critic.
-> All inference runs locally by default.
+> **Drafting** software for licensed patent practitioners, shipped as a **Go
+> binary**: replies to Office actions, continuation claims, provisional
+> specifications and patent figures. For continuations, a specification plus a
+> set of filed (parent) claims goes in; drafted continuation claims come out,
+> refined by a cross-family critic. All inference runs locally by default.
 >
 > Intended audience: **licensed patent attorneys and agents** who run it as a
 > drafting aid under their own professional judgment.
@@ -419,10 +420,9 @@ Until a model is chosen, each step shows one line saying what to do next on this
 Ollama, or download the model measured for it, or use a key or another choice.
 
 The interface starts with what you are working on: a reply to an Office action, claims for a
-continuation application, or patent figures. Each matter then runs in steps.
+continuation application, a provisional specification, or patent figures. Each matter then runs in steps.
 
-**A reply to an Office action** runs Papers, The action, Address the Rejections and Objections, and
-The reply. A line
+**A reply to an Office action** runs Papers, Office action, Claims, Responses and Reply. A line
 above the steps says what the matter is: the application, the latest action and its date, the
 computed deadline and whether its mailing date is confirmed, and the claims in use. Under Papers you
 add each paper as you have it, as a PDF, a Word file or text, one at a time or several at once: the
