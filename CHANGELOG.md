@@ -10,6 +10,136 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-04
+
+### Added
+
+- **A provisional can start with the claims.** The Provisional step has a **Claims** section before the draft. The
+  program can propose up to three first claims from the disclosure, or you can paste your own; a claim is split into
+  its parts. For each part the program can propose a change (keep it, use broader words with the disclosed example
+  they cover, make it a fallback, or remove it), saying how the mechanism still works and asking the inventor where
+  nothing supports the change, and a checking model of another maker than the claim's writer reads whether the
+  disclosure describes each part, only names it, or does not mention it, and whether it shows the part's full breadth.
+  Every claim version is kept; a change you take is a new version. You can add technical descriptions of your own,
+  which the draft may cite for technical facts.
+- **A draft uses the claims for wording and scope, never as proof.** Drafting approves and uses the current claim
+  versions, and the button says how many. A sentence may use a claim's term with its disclosed example, and every
+  technical fact still rests on the disclosure, the client's answers or your technical description: a sentence resting
+  on claims alone is not kept, and the checking model is never given a claim as support. A broader term an approved
+  claim gives passes only when its technical facts are read as supported, and is then marked as broader than the
+  disclosure shows. Claims are kept apart from the draft, so changing one leaves a waiting revision usable, and text
+  that used an older or withdrawn claim version is marked on the statement itself. A draft with no claims is drafted
+  exactly as before.
+- **Find ways around a claim.** For any claim in the Claims section, the program can propose realistic other ways to
+  get the same result without one or more of its parts, each saying which parts it leaves out and how the other
+  version works. Where one wording of a part could cover both ways, it offers that wording, which you can take as a
+  new version of the claim; you can also start another claim from a way, describe it in your own words, or leave it
+  out. Where the disclosure does not describe a way, the step says so and gives a question for the inventor about
+  the system. Nothing here says anything about any product.
+- **Keep improving the claims after a draft.** For any claim, the program can read the draft for details that could
+  improve it: each shows what the draft says, the wording proposed, and the disclosure's passages that state it, or
+  says that only the draft mentions it, which is not support. You can add a detail as a part, or replace the part it is
+  for, as a new version. You can list the earlier work you have with your notes, and keep your own note comparing each
+  claim with it; a claim with no note says it was not compared, which never means it is new.
+- **A claim's gaps can go to the client.** Parts the checking model reads as only named or missing, or not supported
+  at their full breadth, can be sent to the client's questions in the program's own wording, which asks how the part
+  works or what other kinds it could take. The support of every claim can be checked again at once, as after the
+  disclosure changes, and the check now reads the client's answers as well as the disclosure.
+- **You choose which claims go in the provisional's download.** Each claim can be put in the specification's Claims
+  section, numbered as you order them and set as your own text; none is included by default, and a part still needing
+  support does not stop it. A claim's support read before the disclosure changed says so, and a sentence that uses a
+  claim's wording keeps it as drafted. The options the program suggested with a draft are listed beside the claims.
+- **Every question an answer round raises stays with the provisional draft.** Questions a round's proposed changes
+  raise for you are listed under **For you to decide**, before and after you use the revised draft. Each says whether
+  its change is in the revised draft or held, shows the two texts it is about, and stays open until you mark it dealt
+  with. These questions never go in the client's file, and an open one does not stop you using a revision or
+  exporting. New questions for the client that the revised draft raises are checked like the draft's own and join the
+  client's questions when you use it. The revised draft also shows what each answer came to: the changes used, held
+  or refused, and answers the model said need no change. If a round's time runs out after its revised draft is made,
+  the revision is kept and the step says its question step did not finish.
+- **A section drafted again keeps its missing-information questions.** When you keep a redrafted section, the questions
+  its text asks about missing information join the client's questions, and restoring the earlier text takes them away
+  again. A question you kept back stays kept back.
+
+- **Draft again asks first, and the draft it replaces can be restored.** Before replacing a provisional draft, the step
+  says that the new draft uses the current files and settings and that earlier answers and edits are not added. The
+  draft it replaces is kept whole under **Earlier drafts**, with its edits, answers, section history, review marks and
+  any revision waiting, and can be restored. A restore keeps the current disclosure, settings, plans, notes and
+  permission to send, and uses the current client form. Answers typed for a draft that was replaced are kept on screen
+  to copy and are never placed in another draft. If the program stops while replacing a draft, it finishes the change
+  the next time it starts.
+
+- **A section drafted again shows the edits it would replace.** While a redrafted section waits, the step lists your
+  edits in the current text, which keeping the new text would replace. You can keep the new text with your edits added
+  at its end, each marked to check its citations where it now stands.
+- **The coverage panel lists the passages the draft does not cite.** Before a provisional download, the panel lists,
+  closed at first, the disclosure's passages no statement cites and those cited only in a question or a suggestion,
+  which the specification leaves out, each with its words and source. It says that it shows which passages are
+  cited, not that every detail was used.
+- **The examiner lens reads an application's claims statute by statute.** The new `examiner-lens` command, and the
+  same reading offered in the conversation, shows a table with a row for each independent claim and a column for each
+  statute: 101 subject matter, 102 and 103 against references you give, 112(a) written description and enablement,
+  112(b), 112(d), 112(f), and other objections to form. Each cell says whether it was read, with findings, with none
+  found, or held, and a finding on a dependent claim is shown in the row of its independent claim. A finding says what
+  an examiner could write, with the claim's words and the passages it rests on; a 101 finding also lists the
+  paragraphs a reply could answer from. The 102 and 103 reading runs only on references you give, and is not a
+  search. Each finding is one model's reading for you to check, never a statement that a claim is or is not
+  patentable.
+
+### Changed
+
+- **Client questions make sense without an attachment.** The question about a mechanism now asks, in the client's own
+  words, how it works and which inputs, steps, outputs, conditions and failures matter, before they see any
+  description of it. A question that rests on the program's general notes on the field with no topic it can name, or
+  a missing-information question the program can only word generally, is kept from the client and listed for you
+  under **For you to decide**, with the text it rests on.
+- **Every model that reads a client's answer is shown the question it answers.** Drafting a section again, checking
+  a statement, and the claims step's passes now see each answer with its question, in the program's words and apart
+  from the answer, so a short answer reads in context; nothing rests on the question itself. Steps over a draft with no
+  answers send exactly what they sent before.
+- **The Claims section opens as one screen.** The claim and its parts are on the left, what was read and proposed for
+  the part you choose is in the middle, and every claim's broad, middle and specific versions are on the right; on a
+  narrow window they follow one another.
+- **An answer opens with the question it answered, as it was asked.** The source view shows the question's exact
+  wording from that round, even when a later round asks the same thing in other words. An answer saved before this
+  release says its question's wording was not recorded.
+- **The client's file reads the question lists again before every export,** so a question kept back, answered, or
+  listed twice is never sent.
+- **Critique and judge read an original application.** `--parent` is optional for both, since an original
+  application has no parent claims, and `critique --raw-dir` keeps each model answer in a folder of your own, readable
+  only by you.
+- **The critique names the statute of each finding,** and also asks whether a claim's scope could be determined with
+  reasonable certainty, whether a dependent claim limits its parent, and whether a claim states a function without
+  the structure that performs it. A claim set whose printed numbers are not its positions, such as one family cut from
+  a larger set, is read by its printed numbers.
+
+### Fixed
+
+- **A disclosure's downloaded ZIP is read after it is added.** Adding the ZIP under the export files was accepted, but
+  the ZIP itself was kept in place of the disclosure.json inside it, so the Provisional step then said the file was not
+  one complete JSON value and no draft could read it. The disclosure.json is now what is kept. A ZIP added before this
+  fix stays unreadable: remove it and add it again.
+- **A disclosure's code check is read for every section.** A disclosure exported with its check findings says, for
+  each section drafted from cited code, whether a second model read it against that code and what it found. That was
+  not read, so a section whose code was never read looked the same as one read and found to agree. Each section's
+  finding now says which, the Provisional step names the sections whose code was not read or could not be told
+  about, and a sentence the check quotes as contradicted is asked about even where the export lists it only there.
+- **A question about a check's finding keeps its words.** A question that quotes a sentence of the draft and says
+  what a check read in it (a second model did not pass it, a number in it was flagged, the code contradicts what it
+  rests on, or it rests only on the program's reading) was rewritten as a general question about its subject, so the
+  inventor was not told what was in doubt, and two such questions could be sent in the same words. These questions
+  now keep their own wording, and a rewritten question worded the same as another question is not used.
+- **A quotation that runs from a list's lead-in into its items is found** in the specification when a draft is
+  scored, where the list's markers had kept it from matching.
+- **The limitations audit reads every finding a model writes,** whichever form it takes, and drops an empty one.
+- **No blank windows on Windows.** Opened from its shortcut, the program runs without a terminal window, and each
+  program it ran for you (the OCR engine on every page it read, and the browser it opened) opened a blank terminal
+  window of its own, one after another while a scanned file was read. Those programs now run with no window.
+- **A drafted amendment names the claims it reaches only when it changes a claim.** An amendment whose words a claim
+  already recites, or whose changed words the claim does not hold once, writes nothing into your proposed claims, yet
+  it still listed the claims depending on that claim, as "Claims that depend on claim undefined take this change".
+  It now lists them only when the amendment keeps its claim, and an amendment saved before this shows no such line.
+
 ## [0.18.0] - 2026-12-01
 
 ### Added
