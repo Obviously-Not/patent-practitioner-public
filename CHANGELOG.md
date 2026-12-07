@@ -10,6 +10,37 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-07
+
+### Changed
+
+- **The file history digest groups statements knowing each one's date, issuer and claim.** Grouping is shown which
+  paper each passage comes from, that paper's date, whether the examiner, the Office or the applicant issued it,
+  and which claim the passage is in, and is told that a question about one claim, or about one dated version of
+  it, is a different question from the same question about another. Every statement on the page and in the Word
+  export now names who issued its paper and which claim it is in, beside the file name. Groups remain a model's
+  reading for you to check.
+- **The examiner lens reads each claim together with every claim it depends from.** For 112(b), 112(d), 112(f) and
+  form, each claim is read in its own call, shown after its whole chain of parent claims, against seven questions an
+  examiner asks of such a chain: whether it narrows its parent or conflicts with it, whether it refers to something
+  nothing in the chain provides, whether a step or element is left unused, whether a condition stays true after its
+  step runs, whether a term's boundary is set, whether a generic word stands in for structure, and whether a reference
+  could mean either of two things. The model thinks where it can (your reasoning effort if you set one, otherwise
+  medium), so a run takes longer. A finding whose quoted words are not in the claim is held and says what was quoted;
+  a claim whose reading failed is named in its row. The 112(a) written description column is not read by this
+  reading, and its cells say so. Each finding remains one model's reading for you to check.
+- **Closing the browser tab quits the program.** Once no tab shows the interface for 30 seconds, the program quits
+  on its own, as **Quit the program** does; if a run, a reading or a download it started is still going, it quits
+  once that is done and no tab has come back. A reload, or the interface opened again within that time, keeps it
+  running, and it never quits on its own before a tab has opened it. **Quit the program** still quits at once.
+  `CD_IDLE_QUIT_SECONDS` sets the wait.
+
+### Fixed
+
+- **Quit the program stops at once with a matter open or a run's progress showing.** It waited five seconds and then
+  ended with the error "context deadline exceeded", which a program opened by a double-click on Windows showed in an
+  error box. After an update installed from the interface, the same wait kept the new version from starting.
+
 ## [0.19.0] - 2026-12-04
 
 ### Added

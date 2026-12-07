@@ -216,7 +216,9 @@ internet. The button is **Open**: the app is signed with a Developer ID certific
 notarized by Apple, with the ticket stapled, so no network check is needed at first launch.
 
 It has no Dock icon, because it runs no window of its own; the interface is the browser tab
-it opens. Press **Stop** in that tab to shut it down.
+it opens. **Quit the program**, in that tab's menu, shuts it down at once. Closing the tab
+shuts it down too, 30 seconds after the last tab showing it closes, once nothing it was
+running is left; a reload, or the app opened again within that time, keeps it running.
 
 ### From the command line
 
@@ -568,6 +570,7 @@ of its passes and runs it:
 | whether a claim set is correct | Find defects in a claim set, or Review drafting craft |
 | whether a limitation is narrowing you for nothing | Find scope you are giving away |
 | rewriting a set | Fix flagged defects, or Polish a clean set |
+| what each of the matter's files states, question by question or file by file | Digest the files |
 
 The broadening pass works through six moves against your existing claims: who performs the
 reciprocal or downstream operation, which limitations are one implementation rather than the
@@ -579,6 +582,27 @@ The continuation directions it finds are listed beside the conversation, each la
 whether its supporting quote was located verbatim in your specification, and each removable if
 you disagree with it. Directions you keep are what the drafting pass writes claims to, so the
 set of claims you get is the set you chose.
+
+**A digest** reads every file of the matter, the file history, the specification and your own
+documents, and writes statements of what each one states. Each statement names the paper it comes
+from and stands above the passage it rests on, found in the paper's own words by the program and read
+by a checking model of another maker before it is shown. Read it **By question**, the statements
+grouped under the question each group answers, or **By file**, where the program's summaries sit at
+each level: the matter in brief and the matter's summary at the top, each round of the file history
+(what each side raised and how the other answered) under its heading, and each file's and each
+part's summary under its own line. Every summary sentence is written from the level beneath it,
+cites what it rests on, and is read by the checking model; what the checks set aside is counted, not
+shown. A sentence that restates a ruling, a reading of a reference or a silence is held: its
+passage's words are shown beside a button that releases the program's sentence, and a release can be
+taken back. **What the reading did not reach** shows, file by file, the text no statement rests on,
+and **Export to Word** writes the digest as a document. A digest runs on the proposing and checking
+models unless Settings names others, and a long file history takes many model calls. Every sentence
+reports what a paper states; none is a reading of a rejection or a forecast.
+
+The **Prosecution record**, beside the steps, shows the matter and each round as the program reads
+them from the papers, with no digest run: each line says what a paper states or prints and opens onto
+the words it rests on. A ground a later action does not state is shown as not stated, never as
+withdrawn, and nothing there is taken from the remarks: read them for what the applicant argued.
 
 Every step shares the rest: drag-drop or paste, model selection from what this machine can
 actually reach, light and dark themes following your system preference, and licence-key
@@ -726,6 +750,9 @@ tool will do.
   the run fails: a model server that was unreachable throughout must not read as a
   specification with nothing left to claim.
 - `CD_NO_BROWSER=1` stops the tool opening a browser window, which matters if you script it.
+- `CD_IDLE_QUIT_SECONDS` (default 30) is how long the web interface keeps running once no
+  browser tab shows it; it quits then, or once nothing it was running is left. It never quits
+  on its own before a tab has opened it, so a scripted `serve` keeps running until it is stopped.
 - `CD_NO_LICENSE_RENEWAL=1` disables license renewal, described under Setup, refuses update
   checks (see Updating), and holds usage reports on this machine until it is unset. The checks
   at launch for an update and for new papers at the USPTO run only when turned on in Settings.
