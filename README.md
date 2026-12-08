@@ -587,7 +587,10 @@ set of claims you get is the set you chose.
 documents, and writes statements of what each one states. Each statement names the paper it comes
 from and stands above the passage it rests on, found in the paper's own words by the program and read
 by a checking model of another maker before it is shown. Read it **By question**, the statements
-grouped under the question each group answers, or **By file**, where the program's summaries sit at
+grouped under the question each group answers: each paper's statements are grouped on their own, an
+examiner's passage with the ground and references of the item it sits in, and groups of different
+papers that the checking model reads as answering one question are joined under it, each group still
+named by its paper; or **By file**, where the program's summaries sit at
 each level: the matter in brief and the matter's summary at the top, each round of the file history
 (what each side raised and how the other answered) under its heading, and each file's and each
 part's summary under its own line. Every summary sentence is written from the level beneath it,

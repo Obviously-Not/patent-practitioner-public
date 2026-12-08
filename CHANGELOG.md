@@ -10,6 +10,53 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-08
+
+### Changed
+
+- **The digest groups each file's statements on their own, then joins groups of different files into one question.**
+  A group now holds the statements of one paper, so a claims paper, an action and a reply are never mixed in a group
+  by where they fell in a call; a paper too long for one grouping call is grouped in parts and its parts' groups
+  joined. An examiner's passage is grouped knowing the ground or subject and the references of the item it sits in.
+  Groups of different papers that the checking model reads as answering one question are then shown together under
+  that question in *By question* and in the Word export, each group still named by its paper, and you can flag a
+  joined question as you flag a group. A digest grouped before this shows its groups as stored, with a note.
+- **Quit stops the program at once, whatever the page is waiting on.** A list of your local models, a file history
+  from the USPTO, a search or a document being read now ends when you quit, so the program stops cleanly and an
+  update installed from the interface starts its new version. A reference attached as a scanned PDF stops being
+  read when you quit or close its page, and a reference read only in part is not kept.
+- **On a Mac, the app's messages and questions open in front of your other windows.**
+- **The digest's summaries by file always show something at the top.** Where the program's summary of a round or of
+  the matter keeps no sentence, the page now shows the program's own account of that round or matter in its place,
+  the lines it builds from the record's papers, rather than every line beneath it. The matter in brief is written
+  with the matter's account beside the matter's summary, and where the matter keeps no summary of its own, the
+  matter in brief shows the account's top lines: the rounds and actions, any allowance, the grounds of the latest
+  rejection, and the claims papers read.
+- **The examiner lens reads 112(a) written description claim by claim.** Each claim's parts are read against the
+  whole specification with the program's claim support check: whether the specification describes each part, only
+  names it, or never mentions it, and whether it describes the part's full breadth. A part read as not described,
+  or as broader than what is described, is a finding on the claim's own words, with the paragraphs the reader
+  cited and its question for the inventor.
+- **A claim whose model spends its whole output limit thinking is read once more** at the next lower reasoning
+  effort in the examiner lens's claim reading, and its row says so.
+- **A claim whose reading repeats itself to the output limit is read once more** in the examiner lens, off greedy
+  decoding, and its row says so if that reading fails too.
+- **The examiner lens's written-description reading reads each claim's own limitations.** A claim's number, its
+  status label, a dependent claim's reference to its parent and parts made only of joining words are left out, and
+  a "wherein" clause is read as a part of its own, so a limitation that excludes something is read on its own.
+- **The examiner lens's grid opens a cell on a click**, showing that cell's state, its reason and its findings, and
+  a button shows every finding again. Each step of the 101 reading is shown by its name.
+- **A claim set whose printed numbers skip or repeat is read claim by claim.** The examiner lens shows each claim's
+  row under the number printed on it, and the critique shows the model each claim under its printed number and
+  keeps each answer on the claim it names; an answer naming no claim in the set is held, not moved to another claim.
+
+### Fixed
+
+- **An examiner lens run cut short by its deadline exits with an error** (exit code 1) after printing what it read,
+  so a script can tell a partial reading from a whole one.
+- **A 102 and 103 cell is shown as not read when either of its two readings failed**, and its reason names which.
+- **A finding the examiner lens cannot place under one of its columns is left out** rather than filed under 101.
+
 ## [0.20.0] - 2026-12-07
 
 ### Changed
