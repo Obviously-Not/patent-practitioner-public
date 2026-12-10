@@ -332,7 +332,8 @@ batch D model at `high`.
 **Two deadlines, and the error says which one stopped you.** Each model call has its own
 (`CD_REQUEST_TIMEOUT_SECONDS`, twenty minutes by default) and the whole run has one,
 derived from it so that a call and its one retry always fit, 45 minutes at the default and
-overridable with `CD_RUN_TIMEOUT_SECONDS` or `--timeout`. A failure naming the provider
+overridable with `CD_RUN_TIMEOUT_SECONDS` or `--timeout`; `panel` and `examiner-lens` size it to
+the calls they make one after another. A failure naming the provider
 ("after 2 attempts, each timing out") is a call; a bare "context deadline exceeded" is the
 run. Until 2026-09-22 the run deadline was a flat 30 minutes set independently of the
 per-call 20, so a first call could spend 20 of the 30 and the retry be killed mid-attempt,

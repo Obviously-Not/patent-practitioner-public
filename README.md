@@ -553,10 +553,17 @@ shows four checks on the figure numbers of the drawings on file, each with its m
 replacement sheet, which the reply in Word attaches. **Try a sample with a drawing objection** opens a
 public application's own action objecting to its drawings.
 
-**Try the sample** for a reply opens a public non-final rejection already read, with a reply already
-drafted for each item: one saved run of the program, labelled with the model and the day, so you can
-see what drafting produces before setting up a model. Each part is yours to add, edit or dismiss, and
-drafting an item again replaces it with your own model's.
+**Try the sample** for a reply opens a public non-final rejection already read, application
+18/023,186, with its action and cited references side by side and a reply already drafted for each
+item: one saved run of the program, labelled with the model and the day, so you can see what drafting
+produces before setting up a model. Each part is yours to add, edit or dismiss, and drafting an item
+again replaces it with your own model's. **Try a sample with double patenting** opens 18/541,216 the
+same way.
+
+**When a cited number fetches another inventor's publication**, the citation says so, and drafting
+leaves that publication's words out until you record that you read both, or give the number of the
+reference the action means, which the program fetches and drafts from. The sample's action prints such
+a number for Thompson, and its saved reply was drafted from the reference named for it.
 
 **The conversation** sits below every step. You ask in your own words, and the tool selects one
 of its passes and runs it:
@@ -720,7 +727,8 @@ tool will do.
   completion cap. Two deadlines bound a run and they are related rather than set
   separately: `CD_REQUEST_TIMEOUT_SECONDS` (default 1200, twenty minutes) is each
   model call's, and the whole run's is derived from it so that one call and one
-  retry always fit, which is 45 minutes at the default. `--timeout` and
+  retry always fit, which is 45 minutes at the default; a command that makes many
+  calls in sequence (`panel`, `examiner-lens`) counts them. `--timeout` and
   `CD_RUN_TIMEOUT_SECONDS` override the second. The error says which one stopped
   a run: "after 2 attempts, each timing out" is a call, and a bare "context
   deadline exceeded" is the run.

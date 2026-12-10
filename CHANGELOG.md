@@ -10,6 +10,91 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-10
+
+### Changed
+
+- **Try the sample on an Office action opens application 18/023,186**, with its action and cited references side by
+  side and a reply already drafted for each item. The double-patenting sample, 18/541,216, opens from its own button.
+- **The side-by-side view marks where each limitation is discussed on a scanned action's pages within seconds.** The
+  places are found together and each page's words are read once, so a 14-page scanned action is marked in about six
+  seconds where it took close to a minute.
+- **Drafting reads the reference an action means where its printed number fetches another inventor's publication.**
+  Beside the note that says so, you can give the number of the reference the action means; the program fetches it
+  by number and drafts from it for that citation, while the citation check still reads the printed number. Until
+  you name one or record that you read both, drafting leaves the fetched publication's words out, so no drafted
+  quotation is checked against another inventor's text.
+- **What your chosen model writes is shown as it wrote it, everywhere.** A drafted reply's arguments, conclusions,
+  citations and any reason it gives for an amendment are yours to keep, edit or cut. A sentence citing a case or a
+  rule the program cannot check carries a flag saying so; nothing is removed for it. The program removes only a
+  sentence copied from your own template.
+- **Chat answers questions about the law.** Ask about a deadline, a rule, how an examiner could read a claim, or
+  whether a claim meets a requirement, and the model you chose answers. An answer citing a statute, rule, case or
+  MPEP section that this matter's papers do not hold carries a note naming the citation and saying the program did
+  not check it.
+- **The prosecution record keeps everything the reading model reports.** Rejections, reasons for allowance and
+  statements in the papers are kept with whether their words were found in the paper, and a candidate's relation to
+  the record is shown in the model's words.
+- **The digest, the side-by-side view and the provisional task keep the model's statements.** A digest statement is
+  held for your release only when it says a paper teaches or discloses something in a word its passage does not use,
+  or proposes a silence. The provisional field guide, the field map and the questions for the inventor keep a model's
+  wording unless it names a reference or asks who made something, and the reading list flags the language of merit,
+  labels, score names, chatter and limiting statements.
+- **An amendment's remark is read against the change it makes.** A model of another maker is shown the claim, the
+  change and each claim the remark names, and a remark read as describing a different change is flagged beside it.
+- **The drawn page of a scanned reference says it is being found.** In the side-by-side view, the evidence pane shows a
+  placeholder and a line while the program reads a scanned reference page by page the first time it is opened.
+- **A matter's steps say they are opening while its papers load**, rather than that the matter holds no Office action.
+- **A claim printed in the same words in two claims papers is joined into one question across them.** When a group
+  sits in a claim of a claims paper, the models that join questions and check them are told which other claims papers
+  print that claim in the same words and which print it in other words, so the *By question* view can show one claim's
+  passages from each claims paper together where the claim did not change. Where its words changed, the checking model
+  joins them only when the question asks about words both versions recite. A canceled claim counts as no printing of
+  the claim.
+- **Each claim's versions are compared together when the join takes more than one call.** Every claims paper's
+  group in one claim goes to the join in the same call, or in calls as large as fit when they do not fit one, so a
+  claim's versions are read side by side before the rest are joined.
+- **The join keeps going until every two groups were compared.** When a round of join calls joins nothing, the next
+  round puts every two groups in a call together, each pair once, so groups that first sat in different calls still
+  meet. A question the checks dissolve falls back to the smaller questions it was joined from, each checked on its
+  own, and the models that join and check questions read what each group asks rather than how it is worded.
+- **A question about a claim across actions and remarks knows which version of the claim each paper addressed.**
+  When a passage of an Office action, the applicant's remarks or another paper concerns a claim, the models that join
+  and check questions are told which claims paper first printed the claim as it stood on that paper's date, counting
+  the claims it depends on, so passages about different versions of one claim are not read as one answer. Where the
+  claims on that date cannot be read, nothing is named.
+- **A claim whose own words stayed while a claim it depends on was amended is told apart from a claim amended
+  itself.** Where claims papers print a claim, the models that join and check questions are told which papers print
+  it in the same words, which print its own words alike and name the claims it depends on that read otherwise, and
+  which print its own words otherwise, so a question about a dependent claim's own words is kept across an amendment
+  to its parent.
+- **A gap or repeat in the claim numbers is an objection to form under 37 CFR 1.126.** The examiner lens files it in
+  its *other objections to form* column, and `critique` names the rule in the finding's label.
+- **The examiner lens's run deadline is sized to its own calls.** `examiner-lens`, and a turn on a matter the lens
+  can read, now give the run the time of every call the reading makes one after another at your provider's width,
+  as a panel's deadline already counts its calls, so a long claim set read on your own machine is not stopped while
+  each call is within its own deadline. `--timeout` and `CD_RUN_TIMEOUT_SECONDS` still set it when you give them.
+- **Judge and best-practice keep each model answer when you ask.** `judge --raw-dir` and `bestpractice --raw-dir`
+  keep every answer as the model wrote it in a folder of your own, readable only by you, as `critique` and
+  `examiner-lens` already do. The judge's kept answer holds each criterion's score beside the final score it prints,
+  and the best-practice review's shows every claim the model read.
+- **The examiner lens's written-description reading asks a claim once more when its answer loops or does not parse**,
+  sampling a little off its first answer, as the claim reading does, so a claim that reached its output limit
+  repeating itself is read rather than left not read. A claim that fails on that second try, in either reading,
+  says in its cell that it was asked again.
+- **The examiner lens's 101 Step 1 asks what an examiner could read**, as every other step does: whether an examiner
+  could read the claim as directed to a process, a machine, a manufacture or a composition of matter.
+- **The startup banner says what the tool does with prior art.** It does not assess patentability, novelty or
+  obviousness and does not search for prior art; given references, the examiner lens lists what an examiner could
+  raise from them under 35 U.S.C. 102 and 103. The notice in `--json` output and exports says the same in short.
+- **The examiner lens's claim reading describes what a claim's words say, refer to or leave out**, and where it
+  names a requirement's conclusion it writes it as what an examiner could raise.
+
+### Fixed
+
+- **The keyboard hint on the Responses step reads cleanly.** A stray fragment of the page's code showed before it on
+  every Office action with a drafted reply.
+
 ## [0.21.0] - 2026-12-08
 
 ### Changed
