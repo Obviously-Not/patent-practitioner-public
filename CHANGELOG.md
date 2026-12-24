@@ -10,6 +10,14 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.23.1] - 2026-12-24
+
+### Fixed
+
+- **The claims in a reply show each change as soon as it is saved.** The claim listing and the claim set refresh when
+  you save an edit, use a revision or undo one, and **Edit claim** opens with the claim as it now stands, so a second
+  edit builds on the first. In 0.23.0, reload the page between two edits of the same claim.
+
 ## [0.23.0] - 2026-12-24
 
 ### Added
