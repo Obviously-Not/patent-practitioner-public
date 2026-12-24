@@ -10,6 +10,333 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-24
+
+### Added
+
+- **The assistant's claim tools work on an Office action matter.** They read the claims your reply proposes, or the
+  claims in use while it proposes none. A revision is shown word by word under the answer; **Use**, or **Use this
+  claim**, makes it the claims your reply proposes, every claim keeps its number, and **Undo** puts back what you had.
+- **The assistant recommends a course when you ask which to take,** such as which filing to make, with its reasons from
+  the matter. The answer names the model it came from.
+- **A pre-filing audit for a continuation,** on the Reviews step and from the assistant: the drafted claims read for
+  support, definiteness and the parent's claims, for what an examiner could raise, for numbering and dependencies, and
+  against the figures.
+- **A source in an answer opens the paper beside your work,** and a message left with no answer says why.
+- **A review mark shows what changed since you marked it.** A mark on a drafted claim, a target, a reply's
+  item, a provisional's section or statement, or the parent's facts keeps the work as you reviewed it, and once the
+  work changes it shows the difference word by word, with **Mark it reviewed as it now stands**. A dependent claim's
+  mark covers the claims it depends from, and a mark sent from a page showing older work is not taken. A statement
+  a model rewrote after you reviewed it shows as reviewed earlier, with its earlier words.
+- **A reply's argument shows how its claim changed.** Where the claim an argument was drafted against now reads
+  otherwise, the argument shows that claim's difference since; where the claim is no longer in the claims, it says
+  so.
+- **A revision is kept on the matter.** The revised claims, their findings, and **Use**, **Use this claim** and
+  **Undo** are the same in every open tab and after a reload, and a revision is not put over claims changed since it
+  was made.
+- **A revision you direct changes only the claims it returns.** Asked to change some claims, the revise pass
+  returns only those, and every other claim stays exactly as it was; it can still remove and add claims.
+- **The first run asks where models run.** Before anything else, the start screen asks whether models
+  run on this computer, where nothing you draft leaves it, or with a provider's key, which works on
+  any computer with nothing to install. Each answer states its facts, including the memory the model
+  measured for this computer takes, and one is marked recommended for this computer. An
+  organization's policy that keeps models on this computer answers the question for you.
+- **Install Ollama from the program.** Choosing this computer offers **Install Ollama**: the program
+  downloads Ollama's latest release from Ollama, checks it is signed by Ollama's publisher, and
+  installs it (on a Mac, into Applications, then opens it; on Windows, by opening Ollama's own
+  installer). The download shows its progress and time left, and Stop ends it. On a Mac older than
+  Ollama supports, the card says so and points to a provider's key or a model server of your own.
+- **A Windows installer.** `PatentPractitionerTools-Setup.exe` installs the program for your account
+  with no administrator and no questions, adds a Start menu entry and a desktop shortcut, opens the
+  program when it finishes, and is removed from Settings, Apps, keeping your matters and settings.
+- **The Mac disk image shows what to do.** Its window shows the app, an arrow and Applications, with
+  the words "Drag Patent Practitioner Tools to Applications".
+- **Draft a nonprovisional application.** A fifth task, beside the provisional, takes a matter from a disclosure or
+  from a filed provisional through claims, a full-length specification, figures, readings and the papers. It shares
+  the provisional task's steps and adds its own:
+  - **Inventors by name.** Each inventor's own account, their answers to the questions before filing, their approval
+    of each claim version and which claims each contributed to are recorded under their name. A claim changed since
+    an approval or a contribution was recorded is shown to be checked again.
+  - **A reason with every claim change.** In this task a change to a claim is saved only with its reason.
+  - **Readings by a model of another maker.** Each claim, with the claims it depends on, is read against the
+    specification, each part shown with the sentence that describes it, and a quotation the program cannot find in
+    that sentence shown as quotation not found rather than as described. Each claim term is shown with its basis, and the examiner lens reads the
+    claims over the specification. Each reading is kept as a round, and a claim changed since is shown as stale.
+  - **From a filed provisional.** Load it on the Papers step, then record its number, receipt date, cover date and
+    inventors on the Nonprovisional step, which shows the 12-month date and the later dates under 35 U.S.C. 119(e)
+    and 37 CFR 1.78, and the 12 months for a foreign filing under the Paris Convention, each with its rule. *Carry its text into the draft* puts the provisional's sentences into the detailed description in
+    its own words, each citing its page, and marks every statement the provisional does not hold. Each claim is read
+    against the provisional alone, wording the draft no longer says is listed for you to keep, restore or decide,
+    and the question of incorporating the provisional by reference is asked before filing.
+  - **The filing receipt read for you.** Load the provisional with its filing receipt (a Patent Center download or a
+    scan) and its number, filing date and inventors are read from the receipt, each marked as read from it, with
+    the receipt's date used over a date typed on the cover. Correct any value and yours is kept, the receipt's shown
+    beside it; the papers' open points say which values came from the receipt.
+  - **The formatted copy.** A DOCX of the kept draft with its claims, at 1.5 line spacing with numbered pages. It is
+    made once no statement carries a review mark, and the step shows six checks of form, each with its rule.
+  - **The papers and the packet.** The data sheet values with where each comes from and the missing ones marked, the
+    fees at every entity size from the dated fee schedule, the entity questions with each answer, each inventor's
+    declaration values, and a note of every open point. One archive holds them with the formatted copy, the drawing
+    sheets and the readings, and lists each file with its checksum. The data sheet, each declaration and the fee
+    transmittal are set out in Word to transfer to the USPTO's own forms; the program signs nothing and sends nothing to
+    the USPTO. A nonprovisional matter's downloads are named for its task.
+- **A filed provisional's electronic acknowledgement receipt is read** for its number, its receipt date and its
+  first named inventor when no filing receipt is given; a filing receipt given beside it is read in its place.
+- **Every inventor with no exact match is listed to confirm.** A provisional's inventor and a named inventor match when
+  their names are the same words in the same order, and a receipt's "Family, Given" is read as the name it writes. Each
+  name with no match is listed on its own side, on the step and in the packet's open points. The step also names each
+  receipt's application number when two receipts differ, and states the notice due within 45 days of a foreign filing after a
+  nonpublication request and the Government use licence rules for small and micro entity status.
+- **The summary is drafted by claim group, with its benefits.** With claims kept, the summary states the problem,
+  the core idea, one paragraph for each group of claims, and the benefits, each drafted in its own pass. In the
+  draft's run, the writing model proposes the groups from the claims, and a proposed group that cites no claim is
+  set aside and named. The summary's plan is kept beside the detailed description's, as versions you can change or
+  restore, and lists any claim no group holds. The drafting step and a nonprovisional's open points list each
+  benefit that cites no claim. A new nonprovisional starts with a standing paragraph for the end of its summary,
+  which you can keep, change or drop.
+- **The drafting step says when figures are drawn and the brief description of the drawings holds none of their
+  lines,** and the packet's open points say so too.
+- **A missing input or a step of another matter gets its own next step,** where it was offered the model steps.
+- **A PDF that sets each word apart is read as paragraphs.** A line ends only where the page's baseline changes.
+- **The provisional's claims step plans the claim set.** It counts total and independent claims against a plan, with
+  the excess-claim fees a nonprovisional with these claims would pay, and a multiple dependent claim counted as the
+  claims it refers to (37 CFR 1.75(c)). It also maps each earlier claim number to the current one, shows each claim's
+  earlier versions, proposes a claim in the other claim types for you to take or leave, and finds ways around every
+  independent claim in one job. Before you withdraw a claim from a drafted specification, a model of another maker
+  reads whether the draft still describes it and lists the claim's terms the draft lacks.
+- **The provisional's specification is planned and fuller.** Given no plan for a disclosure of several passages
+  that names no mechanism, the draft proposes one, and falls back to the program's own plan when that fails; *Plan
+  from the disclosure* asks for a proposed plan at any time. The draft adds a background in the client's words, a
+  definitions section when claims are given, a summary that covers each independent claim, an introduction of each
+  drawn figure where the part written around it begins, which follows the Figures step as the figures change, an
+  example section and the standard passages adapted to the subject, each marked in the
+  download. The checking model reads the title against the claims and says on the draft step when they differ, reads
+  each benefit the summary states against the claims, and reads whether an adapted standard sentence leaves out its
+  limit and whether a background sentence describes the subject itself.
+- **Figures from the claims and the draft.** A model proposes a figure plan with numbered elements and briefs, the
+  program checks it against the claims and the draft, a model of another maker reads each figure's structure and
+  leaders, and your check of each figure is recorded with its open points. A figure the plan places in no part of the
+  description is listed there too, beside the first sentence that uses its number, which can be the source's own figure.
+- **A document cites by paragraph.** A disclosure document is cited by paragraph, and a PDF by page as well, so a citation opens at the paragraph and page it names. A matter saved before this has its
+  citations matched to the paragraphs by their words the next time it is opened.
+- **The checking model can run at a provider of its own.** Settings and `checking_provider` in the config name where
+  the checking model runs, so a drafting model at one maker's own service can be checked by another maker's model elsewhere.
+- **A run's record counts its remote calls and those that reported a cost.** A call whose provider reports none is
+  recorded as unreported, never as free.
+- **Get a file history from the USPTO on the Import screen.** Type an application, patent or publication number.
+  The papers go to the matter that holds that application, or to a new reply matter; when several matters hold it,
+  you choose which.
+- **See the USPTO's list of papers before anything downloads.** Getting a file history lists the application's
+  papers first, with the kinds the program reads ticked, and downloads only the papers you tick. The USPTO's own data
+  on the application fills any caption fact no paper prints, marked as read from the USPTO; where a paper prints a
+  different value, Matter facts shows both. The Papers step shows the application's status at the USPTO.
+- **Correct a misread item by hand.** Each item of an Office action's reading offers **Correct this entry** for its
+  claims, ground and references. A corrected item shows what the reading said, every step reads the corrected item,
+  the work on it moves with it, and **Take back** restores the reading's entry. A correction is kept when the paper
+  is read again.
+- **Argue or amend, limitation by limitation.** In the side-by-side comparison of a rejection over prior art, each
+  limitation can be marked **Argue** or **Amend**. The drafter follows the mark for that limitation and the item's
+  response approach for the rest. A mark on a limitation the claims no longer hold is listed on the item with a
+  **Remove** button, and is not sent.
+- **A drafted claim amendment shows its claim as the claim listing will mark it**, with its status, before you add
+  it.
+- **Reply templates kept under names.** On the Papers step, a template can be kept under a name, used by any reply
+  matter as its own copy, or removed. **Use this template for every new reply** keeps it under a name as the one new
+  replies start with. A template kept by an earlier release is listed under its file's name and stays the one
+  new replies start with.
+- **Each matter keeps its own work as you move between matters.** A draft, an assistant's answer, a figure proposal or a
+  save that finishes after you open another matter shows only on the matter it was for, where you find it when you go back.
+  What you typed or opened on one matter is not carried to the next, and typing still being saved is saved before you go
+  to the start page. A save refused after you left its matter shows your text to copy.
+- **The program asks before typed text would be lost.** On the provisional and nonprovisional steps, text you typed and
+  have not saved is named when you open another matter or reload the page, and you can stay and save it. When another tab
+  saved a field you are typing in, you see both versions and choose which to keep. An account typed for an inventor stays
+  with them when another is taken out or their name is corrected.
+- **A form you are typing in keeps your text when the matter is read again.** This covers your writing standard, the claim
+  budget, who contributed to each claim and a drafted statement being edited; a statement that changed meanwhile shows your
+  text to copy. Who contributed to a claim, recorded in another tab first, is shown to you before yours replaces it.
+- **Every claim number in a download is written from the claim it refers to,** wherever it stands in the claim's words, so
+  the number follows as claims move. Where a number cannot be matched to a claim, the download says which claim and what to
+  write; until then the claim opens and edits as before.
+- **A claim's dependency is read one way everywhere,** when it is edited, numbered, opened, counted and charged for. Taking
+  out the part that names another claim leaves an independent claim; a dependent claim's written opening names what its own
+  parent is to; and levels of one claim that depend on different claims are numbered after all of them.
+- **An edit of a claim whose numbers moved while it was open** is shown the claim as it reads now, with your words kept. A
+  claim that names a withdrawn claim can be corrected by editing it.
+- **A claim that names several others is read with all of them.** "Claim 1 or claim 2" and "claims 1 to 23 and 25" are read
+  whole in the reply and the digest too. A review mark on such a claim may show as changed once.
+- **A reading that needs a checking model says so at once** when none is set up, for support, withdrawal and placement, and
+  the readings made before stay. A claim can then be withdrawn without that reading.
+- **A reading that does not finish leaves the earlier one in place.** Claims read against the specification or a filed
+  provisional, where its sentences go in the plan, removed wording, incorporation and the examiner lens each keep the last
+  completed reading on the step and in the papers, with its date and model, and say why the latest did not finish.
+- **A figure read again keeps what was read before.** When a figure's structure or its leads cannot be read this time, the
+  earlier reading stays, with its date and model and why the latest was not made.
+- **A figure check is of the sheet you viewed.** Your check is recorded with the version of each sheet you ticked. A sheet
+  drawn again since is shown for you to view first.
+- **Filing late, within the two months a petition allows, the fee sheet counts the petition's fee** (37 CFR 1.17(m)(3)), at
+  every entity size and on the fee transmittal, with the dates it rests on.
+- **December 24, 2026 is read as a day the USPTO is closed,** by its notice, so a due date on it moves to Monday,
+  December 28.
+- **A part of the disclosure keeps its reference numeral** when files are added or removed, and a saved plan keeps each
+  subsection's own parts.
+- **Drafting a section again and using the client's answers work from the current wording of each claim,** and a sentence
+  changed from an answer stays under its own heading. Summary groups a draft proposes over saved ones are kept as the
+  plan's next version, with the earlier ones there to restore.
+- **Earlier drafts, a waiting revision and a waiting section redraft move to paragraph sources with the matter.**
+- **A second provisional's sentences are placed again once the first is carried,** so its narrower sentences are always
+  read against the first.
+- **The step, the open points and the readings file say more of what was read:** the carried sentences changed in the
+  draft now, each with the reading of its current words; what the examiner lens did not read, and why; each claim's terms
+  and unread parts against the provisional; and each saved claim left out of the download.
+- **A review that fails or is stopped leaves the last finished one in place,** with when and why the later one ended. An
+  examiner lens that gets no answer from the model does the same. The Pre-filing audit marks a support line when its
+  claim, a claim it depends on or the disclosure changes.
+- **A provisional's drawing with typed labels or lines over a picture is redrawn from the whole page,** labels included.
+- **Not in the provisional, marked everywhere the same way.** A statement is compared with every filed provisional the matter
+  holds, in the step, the coverage list and every download. Text restored from a provisional you removed is marked and named
+  in the open points.
+- **The step says when the specification you downloaded has changed since,** its figures, claims and cross-reference
+  included, whether you downloaded it alone, formatted for filing or in the packet.
+- **A section drafted again keeps your edits in their own subsection,** and a revised draft shows the same figure lines,
+  cross-reference and marks as the draft. A sentence written from the matter's record says where to change the fact.
+- **The working draft, a waiting redraft and the assistant show the words of a claim a statement rests on,** and the working
+  draft names the document it is for. A note on words quoted from a claim keeps naming that claim after you edit the draft.
+- **The filing copy says exactly what is left to do before it is written,** and line breaks and tabs you type are kept in Word
+  and PDF. Proposed figure lines are counted separately and pointed to the Figures step.
+- **A client's short answer is read with the question it answers,** when it is checked, used to improve claims, or built on in a
+  later round.
+- **A page of a filed provisional's drawings that prints several figures is kept as each of them,** on one sheet of the set,
+  with the page's own figure numbers read for you to check. A new figure takes a number that no figure, planned figure or
+  filed provisional's text already uses.
+- **Renaming a reference character also updates the figure plan and the briefs you have not drawn yet.** A new figure plan
+  avoids the characters your figures use, a revision keeps the words it gives a planned box and lists each box that changed,
+  and the filing papers' open points list figure numbers that repeat or skip.
+- **A drawing page kept as filed keeps everything on it that is not white,** so pale lines, shading and photographs are carried
+  whole up to the margins. A page that would be made smaller upright is set on its side when that keeps it larger, and its
+  record says the size it was set at and what was left out. Figures kept before print as they did.
+- **Drawing pages from a PDF are drawn as they print.** Line corners, clipped and masked pictures, inks and page units are
+  followed, scans stored sideways are turned upright, and pages of many lines open in a fraction of a second. Text in PDFs
+  that use the Mac's character encoding is read with its own dashes, quotation marks and degree signs.
+- **Several disclosure files added together are each tried,** and each one not added is named with why.
+- **Every open tab follows the others and every run.** With a matter open in several tabs of one browser, a save
+  in one tab shows in the others within a second or two, as do the list of matters, the settings and a run's progress
+  and end, whichever tab started it. A tab in the background catches up when you return to it. A field you are typing
+  in keeps your typing; if another tab saved that field meanwhile, both versions are shown for you to choose. The
+  matter's header says **Also open in another tab** while another tab shows the same matter. The tabs share one
+  connection to the program, so many open tabs no longer hold back each other's requests.
+- **A save from an older copy of a matter is refused rather than written over newer work.** When another tab saved a
+  typed field after this tab read it (the reply, a claim, the matter's details, the provisional's settings, a
+  target, a group's name or a paper's date), the save is refused and both versions are shown: keep yours, which saves
+  it over the other, or take the other.
+- **The Office action and your reply on one step.** A reply matter now runs Papers, Reply and Figures. The Reply step
+  shows the Office action as its own text, page by page, each item marked on the examiner's sentence where it is
+  stated, beside your reply, side by side where the step is wide enough and one at a time with a switch where it is
+  not. A mark opens the item's card, which holds the item's work: its approach, the drafting, and its comparison
+  with the references' pages. An item whose sentence is not found is listed above the text with the reason. A
+  scanned action says its text is the program's reading, and each page opens the paper at that page. The claims as
+  the action examined them and every paper of the record as read are each a fold below.
+- **The remarks are edited where they stand.** Each paragraph is typed in place and saved by itself, with bold,
+  italics, underlining, strikethrough, superscript and subscript, and the paragraph styles a reply uses, the marks
+  Word shows. A paste keeps those marks and nothing else.
+- **A Word add-in keeps an exported reply in step.** Pair it once with a code from Settings, which also adds it to
+  Word on a Mac, and a paragraph changed in Word or in the program reaches the other. When both copies changed, the
+  add-in shows both for you to choose. Word loads the add-in from the program on this computer.
+- **More of a nonprovisional is yours to correct, and more of its dates are shown.** A claim's editor has a
+  **Depends on** choice beside its words, and proposed changes taken one after another add up. An inventor's name can
+  be corrected with everything recorded under it, or taken out. One file holding a filing receipt and the
+  specification gives both. The dates say when one has passed, a filing date a scan left unreadable is asked for,
+  and a recorded federal award adds the 10-month dates of the standard patent rights clause. The signing question
+  covers an applicant domiciled outside the United States.
+
+### Changed
+
+- **The provisional's claims download follows the claims' own order**, each claim broad first and then its
+  dependents, numbered from 1 with each dependent pointing at its parent's number. Replacing a claim version swaps
+  it into the download in place, withdrawing one takes it out, and a fallback becomes a dependent claim on its claim.
+  A withdrawn claim still in a saved download is listed as no longer current, with a control to take it out.
+- **First claims and claim changes are drafted to stated properties**: each action with its actor, an operation or
+  structure rather than a bare function, the source's own words, and an example kept as an example.
+- **The examiner lens's 101, enablement and 102/103 statements are what your chosen model writes** from the readings
+  above them, in at most three sentences, as its claim reading already is.
+- **The digest shows every statement the checking model reads as faithful to its passage,** one that restates what a
+  paper says about the law, a ruling or a reference included. A sentence is held for your release when it says a
+  paper is silent on something, or when a summary sentence holds a number, a date or a claim number the sentences it
+  cites may not hold. A digest saved by an earlier release shows these statements the next time it is opened.
+- **A reply drafted from your template keeps your own opening, closing and conclusion sentences in your words.** A
+  conclusion that names claims is still left for each matter's own claims.
+- **The questions for the inventor go as the drafting model wrote them.** One that asks no question is sent in the
+  program's own wording.
+- **Export to Word carries every statement and passage the digest shows,** rows a digest saved by an earlier release
+  included.
+
+- **The Prosecution record says how many of the matter's papers no round holds**, counted by reason, and links to
+  the Papers step, which lists each with its reason.
+- **A paper left out of a download is named in its slot as not in hand, with the reason,** where it showed as
+  checked off. When it is the Office action, the Office action step says so too.
+- **A matter with a long file history opens faster.** On a 157-page history, the Office action step's record and the
+  matter each load in a third of a second or less, where they took one to two seconds.
+- **A drafted reply's opening and closing come from the layout the reply is framed in,** so a matter that chose a
+  sample layout takes the sample's opening and closing.
+- **A cite and the page view open a quotation at the same page**, the page of the program's own reading of the
+  paper.
+- **Figure briefs not yet drawn are kept in this browser for their matter**, with their parts and edits, so a reload
+  or a closed tab no longer loses them.
+- **A provisional's or nonprovisional's claim download follows the claims' order**, each dependent claim after its
+  parent with its "of claim N". A fallback is kept as a dependent claim of the claim it falls back from.
+
+### Fixed
+
+- **Back from another site returns to the program signed in, in Safari too.** Safari had shown the sign-in page when
+  you came back to the program with Back from a page of another site. Requests another site's page makes are still
+  refused.
+- **Two rejections of the same claims on the same ground each keep their own saved passages and review marks.** A
+  passage saved to one is shown on that rejection and given to its drafter alone. A passage saved to such a pair
+  before this release goes to the rejection that alone names its reference; one that either could hold is shown on
+  both, marked as saved before the two were told apart, with a button to remove it, and is given to neither drafter
+  until you save it again.
+- **Taking back the acknowledgment that a provisional disclosure may be sent off this machine stops a run that is
+  sending it.** No further call is sent, the run ends as Stop ends it, and the draft you had is kept as it was.
+- **The Figures step and a reply item's saved passages each keep their own list of the specification's
+  paragraphs**, so using one no longer empties or breaks the other until another matter is opened.
+- **The continuation Draft step shows where each parent limitation entered the parent's record** again after a
+  record is opened.
+- **A figure brief not yet drawn survives a reload.** The Figures step keeps its briefs, with their parts, edits and
+  confirmation, in this browser per matter until each is drawn.
+- **The note that no model reads pictures waits for the model list**, so it no longer shows on the Provisional and
+  Figures steps before the models have loaded. On a provisional matter with no specification, the Figures step now
+  points to *Use the draft as this matter's specification*.
+- **A passage id a model writes into claim wording is taken out** of a first claim, a part, a change and a covering
+  or improvement wording, so it cannot reach the specification's claims. Claims saved before this keep their text.
+- **An image the Office's text prints inside a claim is not read as one of the claim's words** in the digest.
+- **A reply's excess-claim count reads a multiple dependent claim written as "claims 1, 2 or 4"** as the claims it
+  refers to.
+- **A drafted claim saved with its number prints the number once**, and a provisional draft saved before the summary
+  gained its opening sentence exports again.
+
+- **A reading stopped part way leaves no half-read paper.** The paper keeps the reading it had. A paper whose reading
+  was stopped says so in plain words, and **Read it again** on the Papers step reads it in place, where adding it
+  again left an unread copy beside the new one.
+- **A draft stopped while its remarks are being checked is not kept.** It ends as any stopped draft does.
+- **Getting a file history from the USPTO a second time finds the matter the first one made**, where it started an
+  empty one.
+- **Work on a paper always reaches that paper,** even when a fresh reading of the file history moves the papers
+  between the page's load and your request.
+- **A replaced claim version leaves the claim download**, in place of the version it replaced.
+- **The Figures step on a provisional matter with no specification names the step that makes one,** and the hint
+  that no model reads pictures waits until the list of models has loaded.
+- **A digest saved by an earlier release keeps its level summaries when it is opened,** and the statements it shows
+  are placed in each file's current text, as every shown statement is.
+
+- **A reply template's title names the date of the action you are answering.** A template titled with the date of the
+  action it answered no longer gives every later reply that date.
+- **A reply template from another application adds only its form.** Its claim listing joins the matter's record only
+  when the template is this application's own reply, or names no application.
+- **Several tabs of the program can stay open.** A tab in the background no longer holds a connection open for its
+  matter, so a sixth tab no longer leaves the others waiting on every request; shown again, it reads its matter anew.
+- **A date in a file's name is shown as the file names it**, and the notes under a matter's dates show their dates in
+  words, as the lines above them do.
+
 ## [0.22.0] - 2026-12-10
 
 ### Changed

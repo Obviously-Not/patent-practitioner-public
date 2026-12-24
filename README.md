@@ -7,17 +7,19 @@
 > overwritten by the next one. Bug reports and feature requests are welcome in
 > this repo's issue tracker.
 
-> **Drafting** software for licensed patent practitioners, shipped as a **Go
+> **Drafting** software for registered patent practitioners, shipped as a **Go
 > binary**: replies to Office actions, continuation claims, provisional
 > specifications and patent figures. For continuations, a specification plus a
 > set of filed (parent) claims goes in; drafted continuation claims come out,
 > refined by a cross-family critic. All inference runs locally by default.
 >
-> Intended audience: **licensed patent attorneys and agents** who run it as a
+> Intended audience: **registered patent attorneys and agents** who run it as a
 > drafting aid under their own professional judgment.
 >
-> Website, with the measured model comparison and the continuation-practice
-> reference corpus: [patentcontinuation.com](https://patentcontinuation.com).
+> Websites: [patent-actions.com](https://patent-actions.com), for Office Actions
+> and the reply, and [patentcontinuation.com](https://patentcontinuation.com), for
+> continuations, with the measured model comparison. Each publishes a reference
+> corpus on its side of practice.
 
 ## What it is
 
@@ -26,15 +28,15 @@ claims come out. All inference is local by default (Ollama), or through any
 OpenAI-compatible endpoint with your own key. Your specification is sent only to the
 model provider you configure, and there is no server of ours in that path.
 
-One exception, stated because it is the only one: if you activate a paid licence, the binary
-renews that licence over the network. It sends the licence key and nothing else, roughly once
+Apart from usage reports (see *Usage reports* below) and what you ask it to fetch, one call: if you
+activate a paid licence, the binary renews that licence over the network. It sends the licence key and nothing else, roughly once
 a month, on launch, when the licence is close to expiring. It carries no specification text, no
 matter identifiers and no usage data, and `CD_NO_LICENSE_RENEWAL=1` switches it off entirely.
 Without a paid licence the binary makes no such call at all.
 
 | Piece | Role |
 |---|---|
-| `go/main.go` | CLI: `draft`, `export`, `critique`, `bestpractice`, `judge`, `panel`, `compare`, `bench`, `figure`, `serve`, `models`, `version`, `update`, `telemetry`, `license`, `activate` |
+| `go/main.go` | CLI: `draft`, `export`, `critique`, `examiner-lens`, `bestpractice`, `judge`, `panel`, `compare`, `bench`, `figure`, `serve`, `models`, `version`, `update`, `telemetry`, `license`, `activate` |
 | `go/internal/server/` | HTTP server for the local web UI (runs on localhost:9473) |
 | `go/web/` | Alpine.js SPA served by the binary (no build step). The page is written in parts under `go/web/page/`, joined in the order `go/web/parts.txt` lists. HTML, CSS, fonts and Alpine itself are embedded via go:embed and served from the binary, so the web UI makes no request to any other site |
 | `go/internal/pipeline/draft.go` | Spec analysis, target extraction, drafting, and the verify->revise loop |
@@ -42,7 +44,7 @@ Without a paid licence the binary makes no such call at all.
 | `go/internal/pipeline/judge.go` | Claim-quality rubric judge with spec-anchor validation |
 | `go/internal/pipeline/panel.go` | Multi-model scoring panel behind the `panel` subcommand (R&D; cannot rank near-equals) |
 | `go/internal/license/` | Offline Ed25519 license verification (multiple keys, multiple capability tiers) |
-| `go/internal/llm/` | Provider layer: local Ollama plus an OpenAI-compatible remote |
+| `go/internal/llm/` | Provider layer: local Ollama, plus an OpenAI-compatible client for OpenRouter, OpenAI, Anthropic and a local OpenAI-compatible server |
 
 ## Setup
 
@@ -81,8 +83,8 @@ you use the CLI only, export the key in your shell. The binary does not read a `
    `*_MODEL` env var, or the run fails fast with guidance. Pull one first:
 
    ```bash
-   ollama pull qwen3:32b         # capable general model; 41k window
-   ollama pull qwen3-coder:30b   # 262k window: fits a real (124k-char) spec
+   ollama pull qwen3.8:27b   # the measured choice for a 32 GB machine; about 20 GB in use
+   ollama pull gemma4:31b    # the measured choice for 64 GB; about 30 GB in use
    ```
 
    Context is the first filter: a spec is ~1 token per 4 characters and the whole
@@ -390,9 +392,10 @@ cannot anchor to the spec comes back `indeterminate`, not a low score (R&D; the
 score is not a ranking, the support audit is the useful part). `panel` scores
 candidate drafts with a multi-model judge (R&D: it separates gross differences
 but cannot rank near-equals, so read it as a spread, not a ranking);
-`bestpractice` reviews a draft for single-actor enforceability; `models`
-prints the resolved model configuration; `version` prints build info. Run
-`<command> --help` for every flag.
+`bestpractice` reviews a draft for single-actor enforceability; `examiner-lens`
+reads a set of claims statute by statute, as an examiner could, against any references
+you give it; `models` prints the resolved model configuration and what this machine can
+run; `version` prints build info. Run `<command> --help` for every flag.
 
 ## Web UI
 
@@ -422,9 +425,10 @@ Until a model is chosen, each step shows one line saying what to do next on this
 Ollama, or download the model measured for it, or use a key or another choice.
 
 The interface starts with what you are working on: a reply to an Office action, claims for a
-continuation application, a provisional specification, or patent figures. Each matter then runs in steps.
+continuation application, patent figures, a provisional specification, or a nonprovisional
+application. Each matter then runs in steps.
 
-**A reply to an Office action** runs Papers, Office action, Claims, Responses and Reply. A line
+**A reply to an Office action** runs Papers, Reply and Figures. A line
 above the steps says what the matter is: the application, the latest action and its date, the
 computed deadline and whether its mailing date is confirmed, and the claims in use. Under Papers you
 add each paper as you have it, as a PDF, a Word file or text, one at a time or several at once: the
@@ -464,8 +468,12 @@ sentences, any petition dated after it, and the rules on revival, quoted; the re
 as a petition to revive is filed with it. Check the deadline against your docket, which is the system
 of record: the deadline is your responsibility. Today is this computer's date.
 
-Address the Rejections and Objections (and Requirements, when the action states one) gives each
-item of the action a workspace of its own: its state, the examiner's
+The Reply step shows the Office action and your reply as two documents, side by side where the step is wide
+enough and one at a time with a switch where it is not. The action is shown as its own text, page by page, each
+item marked on the examiner's sentence where it is stated; an item whose sentence is not found is listed above the
+text with the reason, never marked at a guessed place. A scanned action says its text is the program's reading, and
+each page opens the paper itself at that page. Beside the text a card per item, opened from its mark, gives the item
+a workspace of its own: its state, the examiner's
 citations limitation by limitation, a response approach you choose (arguments, amendments, both, cancelling the
 claims, a terminal disclaimer where the item allows one, or your own words), and what **Draft the response**
 drafts for it: arguments, amendments and statements, each named by what it is. Each is marked as a record
@@ -495,13 +503,21 @@ shown each as your pick, labelled by where it came from, and the item lists what
 prints fetches another inventor's publication, the note saying so takes your record that you read both. Each item also
 takes your own notes, never exported or sent to a model, and your mark that you reviewed it, which only you set or
 clear and which says when the item's draft has changed since. The open item and its side-by-side view are kept in the
-address, so a reload returns to them.
+address, so a reload returns to them. Under the two documents, the claims as the action examined them and
+every paper of the record as read are each a fold away.
 
 The reply opens with the action ground by ground: each rejection with its claims and references, and a model's
 description of what it rests on, each sentence checked against the action by a model of another maker, or else the
 examiner's own sentence; it describes the action and never says whether a ground is right. The reply holds your reply
 to that action and the checks over it, led by their counts, and reads as a document with its section headings and
-what changed since your last export. Reply in Word is laid out as a filed response: a running header, a title naming
+what changed since your last export. The remarks are edited where they stand: each paragraph is typed in place and saved by itself,
+with bold, italics, underlining, strikethrough, superscript and subscript, and the paragraph styles a reply uses
+(body, heading, block quotation, numbered and bulleted list), the same marks Word shows. A paste keeps those marks
+and nothing else. A reply exported to Word can be kept in step with the program through its Word add-in: pair it
+once with a code from Settings, which also adds it to Word on a Mac, and a paragraph changed in either place reaches
+the other. Word loads the add-in's page from the program on this computer, with Word's own add-in script
+from Microsoft, and the reply's words pass only between Word and the program. When both copies of a paragraph changed,
+the add-in shows both for you to choose. Reply in Word is laid out as a filed response: a running header, a title naming
 the rule the reply is filed under (37 CFR 1.111, 1.116, or 1.114 with a request for continued
 examination, as you choose after a final action), a caption filled from the file history with a bracketed place
 for anything it lacks (the title is read from the papers that state it, or typed in *Matter facts*),
@@ -553,6 +569,34 @@ shows four checks on the figure numbers of the drawings on file, each with its m
 replacement sheet, which the reply in Word attaches. **Try a sample with a drawing objection** opens a
 public application's own action objecting to its drawings.
 
+**A provisional specification**, for computer-implemented inventions, runs Papers, Provisional and
+Figures. Under Papers you add the disclosure's files, each under what it is: an engineering
+disclosure, a code scan's export files, the client's documents and pictures. The Provisional step
+starts from claims (up to three first claims read from the disclosure, then broadened part by part,
+each part with its support and the other ways around it) and from a plan of the detailed description,
+one subsection for each mechanism, which you can change before drafting. The draft is written a
+subsection at a time, each statement citing the passages it rests on and read by a second model as it
+goes; a statement that model did not pass, or that rests only on a model's reading of a picture,
+carries a review mark. The claims step counts the claim set against a plan with the excess-claim fees
+a nonprovisional would pay, keeps each claim's earlier versions and a map of its numbers, and offers a
+claim in its other types. Beside the detailed description, the draft writes a background from the
+client's account, a summary covering each independent claim, definitions of the claim terms once
+claims are approved, and one example followed through the subject's steps; once the Figures step holds
+figures, each figure's line introduces it where the part planned around it begins. Questions for the
+client sit beside the draft, with your own disclosure form's if you load one, and their answers are placed in a revision you choose
+to use. A specification of yours can give the section order and headings, kept for every new
+provisional if you choose. The draft downloads as a working draft and a clean specification in Word,
+and can become the matter's specification, which the Figures step reads.
+
+**A nonprovisional application** runs Papers, Nonprovisional and Figures, from the same kinds of
+disclosure on the same drafting step, and adds: the inventors by name and each one's account, a filed
+provisional's facts, the dates that follow from them and its text carried into the draft, each inventor's approval and contribution by
+claim, the claims read against the specification by a model of another maker, the claims and the draft
+read against the filed provisional, a formatted copy in Word with the format checks it meets, and the
+values for the USPTO's forms with every open point, as a packet, with the data sheet, each
+declaration and the fee transmittal set out in Word to transfer to the USPTO's own forms; the program
+signs nothing and sends nothing.
+
 **Try the sample** for a reply opens a public non-final rejection already read, application
 18/023,186, with its action and cited references side by side and a reply already drafted for each
 item: one saved run of the program, labelled with the model and the day, so you can see what drafting
@@ -602,12 +646,15 @@ each level: the matter in brief and the matter's summary at the top, each round 
 (what each side raised and how the other answered) under its heading, and each file's and each
 part's summary under its own line. Every summary sentence is written from the level beneath it,
 cites what it rests on, and is read by the checking model; what the checks set aside is counted, not
-shown. A sentence that restates a ruling, a reading of a reference or a silence is held: its
-passage's words are shown beside a button that releases the program's sentence, and a release can be
-taken back. **What the reading did not reach** shows, file by file, the text no statement rests on,
-and **Export to Word** writes the digest as a document. A digest runs on the proposing and checking
-models unless Settings names others, and a long file history takes many model calls. Every sentence
-reports what a paper states; none is a reading of a rejection or a forecast.
+shown. A sentence that says a paper is silent on something, or a summary sentence holding a number,
+a date or a claim number the sentences it cites may not hold, is held: its passage's words are shown
+beside a button that releases the program's sentence, and a release can be taken back. A sentence
+that restates what a paper says about the law, a ruling or a reference is shown like any other
+statement the checking model reads as faithful. **What the reading did not reach** shows, file by
+file, the text no statement rests on, and **Export to Word** writes the digest as a document. A
+digest runs on the proposing and checking models unless Settings names others, and a long file
+history takes many model calls. Every sentence reports what a paper states; none is a reading of a
+rejection or a forecast.
 
 The **Prosecution record**, beside the steps, shows the matter and each round as the program reads
 them from the papers, with no digest run: each line says what a paper states or prints and opens onto
@@ -620,7 +667,7 @@ activation.
 
 **What the tool never does** is tell you whether anything is patentable, novel, non-obvious or
 eligible. It drafts claim language and reports on drafting quality against the specification
-you supply. Every output is for a licensed practitioner to check and decide on.
+you supply. Every output is for a registered practitioner to check and decide on.
 
 The server binds to `127.0.0.1` only (localhost, not network-accessible), and it answers only a
 browser the program has signed in, which keeps it from other accounts on the computer and from web
@@ -697,7 +744,7 @@ feature: the free/paid paywall is deferred, so all features are available today.
 **Note:** release builds embed the licence verification public key (since v0.1.1);
 dev builds do not, and skip verification. **In neither case is any feature gated:**
 nothing is currently sold, and a key verifies and reports a tier without changing what the
-tool will do.
+tool will do, apart from stopping usage reports.
 
 ### The knobs that matter
 
@@ -804,7 +851,8 @@ the conclusion is the same and the mechanism is not. Until then, release builds 
 public key, and a build with no key treats every feature as available. Release builds now
 embed the key. What keeps every feature available is no longer the missing key: it is that
 **no feature is gated on a capability**, and that the free allowance is undecided rather
-than set. A key verifies and reports a tier; it does not change what the tool will do.
+than set. A key verifies and reports a tier; it does not change what the tool will do, apart from stopping
+usage reports.
 
 ## License
 

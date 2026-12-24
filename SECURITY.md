@@ -42,6 +42,11 @@ holds reports locally and sends them later; `DO_NOT_TRACK=1`, a licence, or the 
 policy stops reporting and deletes what is stored. `patent-practitioner telemetry show` prints
 what is queued.
 
+**And three more only when the operator asks**: the update check and the download of a new
+release, from GitHub's releases for this program (the check can also run at launch when turned on in
+Settings, and offline mode and the `DisableUpdateCheck` policy refuse it); a model download, through
+the operator's own model server; and on a Mac, installing OCR through the operator's own Homebrew.
+
 **On this machine means on this machine, and the binary decides that from the address
 rather than from the name.** A local model can be pointed at another host through
 `OLLAMA_BASE_URL` or `CD_LOCAL_OPENAI_BASE_URL`, and a host on your own network is

@@ -110,7 +110,8 @@ context window (`num_ctx`) to the prompt plus the output budget automatically, s
 a model gets its full trained window with no per-model tuning and no context-baking
 aliases; you only have to pick a model whose window is large enough. If a spec is
 larger than the model's window, the draft path REFUSES up front (`checkSpecFits`,
-the `SpecFocusThreshold` guard above and the per-model window check), rather than
+against the model's detected window; the 160,000-character ceiling above survives only for a
+window that cannot be detected), rather than
 silently drafting from a truncated spec.
 
 Check the window before blaming the model:
