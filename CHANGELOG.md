@@ -10,6 +10,64 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.23.2] - 2026-12-26
+
+### Added
+
+- **The matter's next steps stand under the assistant's newest answer.** Up to two, from the same list the page keeps, each a
+  button that takes you to the place where it is done. Pressing one runs nothing.
+- **Change that list by asking.** Tell the assistant to put a step first, leave one for later, add your own, or put its last
+  recommendation on the list. It is done at once, the answer says what changed, and *Undo* puts it back. The list has the same
+  controls beside it. A step the program counts leaves the list when its work is done, and one you set aside returns when
+  what it counts has changed.
+- **Ask the assistant what is left to do,** and it answers from that list.
+
+### Changed
+
+- **One list of next steps.** It is counted from the matter with no model call, it shows every step, and a continuation with
+  nothing chosen to claim offers each way of finding it. The setting that let a model order suggestions is gone with the call.
+- **Sending a message brings you to it,** wherever in the conversation you were reading.
+- **The question before anything is sent names your model and your provider.** It reads "Send to OpenRouter?", or whichever
+  provider you chose, says that the model runs there on your own key, and its button names the same place.
+- **What a search or a digest would send reads at any width.** In the assistant, each label stands above its words, and a
+  digest names the models you chose, each once.
+- **A change that could not be saved on this computer is said at the top of every step,** with the reason and the matter it
+  belongs to, until a save writes it. The program holds the change while it is open. A matter that could not be stored when
+  it was made is stored by its next change.
+- **The claim check reads every reference to a claim of the set, wherever it stands in the claim.** A reference followed by
+  another patent or application is read as that document's.
+- **More of the program's prompts leave the model free to say what it concludes:** the panel, the adversary and the comparison, the
+  digest's statements and notes, the figure readings, the element guide, the ways around a claim, and the readings of a
+  limitation and a ground. Scores carry the rubric version `judge-rubric@1.5.0`: compare drafts scored under the same version.
+- **A claims support reading that does not finish keeps the earlier one,** and every other claim's.
+- **A change to an inventor reaches their wording marks.** A corrected name is carried to the marks they approved. When an
+  inventor is taken out, the marks stay as yours, their approval is cleared, and the question before it says how many.
+- **Every date in the nonprovisional task is the USPTO's day,** read in Eastern Time wherever the computer is. A recorded day,
+  such as the day a reading was made, is given in UTC and says so.
+- **The filing papers follow the rules' own words.** The step shows seven checks of form, the title's 500 characters among them, the formatted copy sets its
+  title and headings without bold, a claim numbered out of order is given with 37 CFR 1.75(f), and each declaration quotes
+  35 U.S.C. 115(a) with its exception and says when a substitute statement is used. The entity answers are on the fee sheet.
+- **The packet's readings file holds your decisions on the examiner lens,** each with its reason and date.
+- **A Word file opens whatever was pasted into it.** Characters Word does not accept are left out wherever text is set.
+- **A multiple dependent claim is counted for fees as the MPEP counts it,** in the reply, the file history's record and the
+  application alike: as many claims as it refers to. A claim that names several others without setting them in the
+  alternative is pointed out with its rule (37 CFR 1.75(c); MPEP 608.01(n)) and counted once.
+- **"The preceding claim" stays the claim it was written after.** When another claim comes to stand before it, the download
+  says so. A claim saved with those words before this version is saved once more first.
+- **The claim set's check says when the draft it read has changed.**
+- **A carried sentence you change so that it rests on another source is marked as an addition,** and an addition names the
+  claims resting on it only while their readings are of the current words.
+- **More of a PDF is read, and what is missing is said.** Both forms of LZW compression are read. A page whose content ends
+  early is named where the file is loaded, and a filing form or proposed claims are asked for again from a complete file.
+  Pictures in one ink or in a palette keep their tones, a picture missing rows is said, and a size no page could have is
+  refused.
+- **A kept drawing page's own sheet number is left out whether it prints dark or light,** or its record says it was kept.
+- **Additions are approved as claims are,** with both buttons and the approving inventor.
+- **What you type or choose in a row stays with that row** when the list changes, and each row's buttons say to a screen reader
+  what they act on. The box for a provisional's pages takes a dash or "to", and names any part it cannot read.
+- **A change that could not be saved is said, and leaves nothing half done.** An account kept again stays in its place.
+- **Moving a matter to the trash stops its model runs,** so nothing more of it is sent to a provider.
+
 ## [0.23.1] - 2026-12-24
 
 ### Fixed
