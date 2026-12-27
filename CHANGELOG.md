@@ -10,6 +10,14 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.23.6] - 2026-12-27
+
+### Changed
+
+- **Keep typing in a new paragraph of a draft in Word.** After the panel saves a paragraph you added, the cursor stays in it, so the
+  next words follow the last. Words typed while it is being saved join it too.
+- **The Word panel says when a draft's paragraph is saved:** when you move to another one.
+
 ## [0.23.5] - 2026-12-27
 
 ### Added
