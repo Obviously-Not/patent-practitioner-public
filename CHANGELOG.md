@@ -10,6 +10,13 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.23.7] - 2026-12-27
+
+### Changed
+
+- **Add to Word says which switch to turn on when macOS blocks it.** A Mac asks for your permission before one program reaches
+  another's files. Settings now names the place in System Settings to allow it, and then *Add to Word* works.
+
 ## [0.23.6] - 2026-12-27
 
 ### Changed

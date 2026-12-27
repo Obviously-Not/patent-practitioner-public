@@ -4,7 +4,7 @@ Patent Practitioner Tools (`patent-practitioner`) is built with the software lis
 
 | Software | Version | Licence | In |
 |---|---|---|---|
-| github.com/google/jsonschema-go | v0.4.3 | MIT | every release build |
+| github.com/google/jsonschema-go | v0.4.4 | MIT | every release build |
 | github.com/inconshreveable/mousetrap | v1.1.0 | Apache-2.0 | windows/amd64 |
 | github.com/modelcontextprotocol/go-sdk | v1.9.1 | Apache-2.0 | every release build |
 | github.com/sashabaranov/go-openai | v1.44.0 | Apache-2.0 | every release build |
@@ -22,7 +22,7 @@ Patent Practitioner Tools (`patent-practitioner`) is built with the software lis
 | The Go fonts, in golang.org/x/image v0.49.0 (golang.org/x/image/font/gofont) | | BSD-3-Clause | every release build |
 | The Go standard library and runtime | | BSD-3-Clause, with a patent grant | every release build |
 
-## github.com/google/jsonschema-go v0.4.3
+## github.com/google/jsonschema-go v0.4.4
 
 LICENSE:
 
