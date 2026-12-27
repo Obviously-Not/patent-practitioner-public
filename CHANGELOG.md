@@ -10,6 +10,39 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.23.5] - 2026-12-27
+
+### Added
+
+- **Leave a finding of the reading before export as it is,** with a reason if you want one kept. It leaves the open points, and stays on
+  the drafting step and in `readings.txt` with the date. A later reading that finds the same sentences keeps your decision, and
+  *List it again* takes it back.
+- **Two more forms of a multiple dependent claim are named with the paragraph of the MPEP that lists them:** a claim that chooses
+  among claims not all before it, and one that names two sets of claims to choose from. Each counts as one claim for the fees.
+- **Type the next claim or paragraph straight into Word.** A new numbered claim, a new paragraph of a draft and a new paragraph of
+  a reply are saved in their place, with no button to press. A part pasted into another becomes that part's words.
+- **The Word panel says what it needs.** It names the matter and what kind of document is open, says whether the last change is
+  saved, and says why a locked line is locked. Words in the file that the program does not hold can be added, shown or taken out.
+- **Answers in the Word panel list their sources** under the answer, with your question above it. An answer the program put
+  together itself from a search says so.
+
+### Changed
+
+- **Claims download with one line for each element,** indented under the claim, and a draft's file is named in the panel by the
+  draft's title.
+- **Undo in Word is followed.** Taking back a change in Word, or one that came from the program, is saved like any other edit, and a
+  paragraph that lost its number gets it back.
+- **Two files open in Word share one connection.** A new code typed in one connects the other.
+- **The line under an answer says who wrote it as soon as it arrives:** the model by name, or the program from what a step found.
+- **Return saves the reason for a claim change,** and Command or Control with Return sends a question.
+- **Deleting a matter for good deletes its papers first.** If this computer cannot delete one, the matter stays in the trash with the
+  reason, so you can delete it again. Emptying the trash goes on to the other matters and says how many went.
+- **A claim that names other claims' parts in its body,** as in "a system comprising the pumps of claims 1 and 2", is read as naming
+  those parts and not as a choice among claims.
+- **A digest you stop says when what it had read could not be kept,** so you know the next one reads it again.
+- **Buttons repeated in a list on the Figures and drafting steps say which figure, statement or section they are for** to a screen
+  reader.
+
 ## [0.23.4] - 2026-12-27
 
 ### Added
