@@ -10,6 +10,31 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.23.4] - 2026-12-27
+
+### Added
+
+- **Continuation claims stay in step with Word.** Download the claims in Word, open the add-in, and a claim changed in either
+  place reaches the other. *Add a claim after this one* is a button in the add-in's panel. Delete a claim in Word and the panel asks
+  before it is removed from the program. No claim is renumbered for you. So far claims and drafts have been run in Word for Mac.
+- **Patent drafts stay in step with Word,** provisional and nonprovisional. Download *Specification in Word* and edit the
+  background, summary, detailed description or abstract by paragraph. Each sentence you leave alone keeps its sources, its
+  check and your review mark; one you change becomes your own text. The draft's claims can be edited there too, and a
+  nonprovisional asks why a claim changed before it saves it. Headings, the description of the drawings and review marks are
+  locked, since the program writes them. While the program is drafting, the panel keeps what you type and sends it when it ends.
+- **Edit one claim at a time on the Claims step.** Each claim has *Edit*, *Add a claim after this one*, *Move up*, *Move down*
+  and *Remove* on its own card, so an edit here and an edit of another claim in Word both stand.
+- **Take a sentence out of a draft.** *Take out* stands beside *Edit the text*, and the section as it stood is kept, to restore.
+
+### Changed
+
+- **Words the program does not accept stay in your Word file.** The panel says why, never writes over them or removes them,
+  and sends them again when it can.
+- **Paragraph numbers in *Specification in Word* are Word's own,** so they follow when you add a paragraph.
+- **A code for Word also gives *Change matters*,** which saving claims and drafts from Word needs. If you connected Word before
+  this release, make a new code in Settings, under Connections, to use it with claims and drafts. Replies keep working as they are.
+- **A claim written with no space after a semicolon, or with two semicolons together, is kept exactly** in the Word download.
+
 ## [0.23.3] - 2026-12-26
 
 ### Added

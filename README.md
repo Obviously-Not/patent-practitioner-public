@@ -513,11 +513,13 @@ to that action and the checks over it, led by their counts, and reads as a docum
 what changed since your last export. The remarks are edited where they stand: each paragraph is typed in place and saved by itself,
 with bold, italics, underlining, strikethrough, superscript and subscript, and the paragraph styles a reply uses
 (body, heading, block quotation, numbered and bulleted list), the same marks Word shows. A paste keeps those marks
-and nothing else. A reply exported to Word can be kept in step with the program through its Word add-in: pair it
-once with a code from Settings, which also adds it to Word on a Mac or on Windows (so far it has been run in Word
-for Mac only), and a paragraph changed in either place reaches
-the other. Word loads the add-in's page from the program on this computer, with Word's own add-in script
-from Microsoft, and keeping the two in step passes the reply's words only between Word and the program. A question
+and nothing else. A reply, a continuation's claims or a patent draft exported to Word can be kept in step with the
+program through its Word add-in: pair it once with a code from Settings, which also adds it to Word on a Mac or on
+Windows, and a paragraph or a claim changed in either place reaches the other. In a patent draft each sentence you leave
+alone keeps its sources, its check and your review mark, and a changed claim of a nonprovisional asks why before it is
+saved. The add-in never removes a claim or a paragraph from the program without asking. Word for Windows opens a
+downloaded file in Protected View: press Enable Editing before opening the add-in. Word loads the add-in's page from the program on this computer, with Word's own add-in script
+from Microsoft, and keeping the two in step passes the document's words only between Word and the program. A question
 asked from Word goes, with the words it is about, to the model you chose for the assistant. Open the program before the
 add-in, which Word cannot load while the program is closed. When both copies of a paragraph changed,
 the add-in shows both for you to choose. Reply in Word is laid out as a filed response: a running header, a title naming
@@ -547,7 +549,7 @@ parent's file history attached, each is then related to the parent's prosecution
 limitations of the claims as allowed it builds on, whether each was in the claims as filed or added in
 a round of prosecution, and the examiner's reasons for allowance, every claim, round and quotation
 checked against the record. Draft first claims toward one (an
-independent claim and two dependents), edit them or revise them with an instruction of your own
+independent claim and two dependents), edit, add, move or remove one claim at a time, or revise them with an instruction of your own
 (a revision is taken whole, or one changed claim at a time with Undo, unless it changes the number of claims),
 then expand them into a full set of the size and claim types you choose, keeping your reviewed
 claims first. Draft straight through finds the embodiments and drafts toward them in one run. Each
