@@ -514,9 +514,12 @@ what changed since your last export. The remarks are edited where they stand: ea
 with bold, italics, underlining, strikethrough, superscript and subscript, and the paragraph styles a reply uses
 (body, heading, block quotation, numbered and bulleted list), the same marks Word shows. A paste keeps those marks
 and nothing else. A reply exported to Word can be kept in step with the program through its Word add-in: pair it
-once with a code from Settings, which also adds it to Word on a Mac, and a paragraph changed in either place reaches
+once with a code from Settings, which also adds it to Word on a Mac or on Windows (so far it has been run in Word
+for Mac only), and a paragraph changed in either place reaches
 the other. Word loads the add-in's page from the program on this computer, with Word's own add-in script
-from Microsoft, and the reply's words pass only between Word and the program. When both copies of a paragraph changed,
+from Microsoft, and keeping the two in step passes the reply's words only between Word and the program. A question
+asked from Word goes, with the words it is about, to the model you chose for the assistant. Open the program before the
+add-in, which Word cannot load while the program is closed. When both copies of a paragraph changed,
 the add-in shows both for you to choose. Reply in Word is laid out as a filed response: a running header, a title naming
 the rule the reply is filed under (37 CFR 1.111, 1.116, or 1.114 with a request for continued
 examination, as you choose after a final action), a caption filled from the file history with a bracketed place

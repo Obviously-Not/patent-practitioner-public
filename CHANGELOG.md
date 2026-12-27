@@ -10,6 +10,46 @@ repository is private and its commit subjects are not published.
 
 ## [Unreleased]
 
+## [0.23.3] - 2026-12-26
+
+### Added
+
+- **Add to Word works on Windows too.** Press it in Settings, under Connections, and the add-in is in Word's list the next time Word
+  opens, with no administrator. It needs Word of Microsoft 365, version 2302 or later, or Office 2024. So far the add-in has been run in Word for Mac;
+  this is its first release for Word on Windows.
+- **The description is read before export** for sentences that say the same thing twice, steps set in an order nothing in the
+  description needs, and a figure called by two kinds of drawing. A model of another maker than the writer's reads it with the
+  claims, says why for each finding, and each finding opens its sentence in your draft. The findings are in the open points and
+  `readings.txt` too. A sentence standing twice in the same words is listed by the formatted copy's checks.
+- **Each statement not in the filed provisional is read for a change of meaning:** a possibility made a requirement, an example
+  made the rule, or a limit left out. The answer, with the source's words, stands beside the statement where inventors approve
+  it, and in the open points, the readings and the working draft.
+- **Each drawn figure gets a place in the detailed description.** When a proposed plan leaves a figure out, the checking model
+  places it or says why no subsection describes it. You can choose or change a figure's subsection on the drafting step, and its
+  introduction appears at once with nothing drafted again.
+- **More drawing pages are shown and kept as filed.** The program draws notes and reference numerals added to a PDF as printed
+  annotations, hatching and other pattern fills, shaded fills, and transparent and blended artwork. It reads JBIG2 scans, so
+  their pages can be viewed, kept as filed and read by OCR. Pages set in Type 1 and Type 3 fonts, LaTeX papers among them, and
+  in composite fonts that carry their own character map are drawn in the file's own letterforms. Anything on a page it cannot
+  draw is still named.
+
+### Changed
+
+- **The assistant reads the examiner's reasoning.** For the Office action you are answering, it is given what the examiner
+  wrote under each rejection's opening sentence, in the program and from Word, so an answer about a rejection rests on the
+  reason given for it. A long section is shown to the first 3,000 characters and says that it was cut.
+- **The check for an unanswered rejection counts a sentence about dependent claims for the claims it names.** "Claims 2, 4 and
+  6 depend from claim 1" answers the rejection of those claims and leaves another rejection listed until you answer it.
+- **The Word add-in is listed as Patent Tools,** a name Word's list has room for. The change arrives when the program next
+  starts; restart Word to see it.
+- **The add-in's panel keeps one connection to the program** however often you read the reply again, and connecting while the
+  program is closed says to open it first.
+- **Settings says what Word needs:** the program open before the add-in, and Start and stop runs to ask the assistant from Word.
+- **A paper this computer cannot store is refused, and the matter stays as it was,** so you can add it again. When you remove a
+  paper and a copy of its text cannot be deleted, every page says so until it is, and the program keeps trying, including each
+  time it starts. A connection that could not be removed stays listed, so you can remove it again.
+- **The formatted copy has an eighth check of form:** no sentence of the description stands in it twice in the same words.
+
 ## [0.23.2] - 2026-12-26
 
 ### Added
